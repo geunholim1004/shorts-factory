@@ -26,9 +26,9 @@ KEY = os.environ.get("GEMINI_API_KEY", "")
 WEBAPP = os.environ.get("HUB_WEBAPP_URL", "")
 SECRET = os.environ.get("HUB_SECRET", "")
 DRY = os.environ.get("DRY_RUN") == "1"            # 1이면 Apps Script로 보내지 않음
-TEXT_MODELS = os.environ.get("TEXT_MODELS", "gemini-2.5-flash,gemini-2.0-flash").split(",")
-IMAGE_MODELS = os.environ.get("IMAGE_MODELS", "gemini-2.5-flash-image,gemini-2.0-flash-preview-image-generation").split(",")
-TTS_MODELS = os.environ.get("TTS_MODELS", "gemini-2.5-flash-preview-tts").split(",")
+# 모델 이름은 Google이 자주 바꾼다. 고정하지 않고 실행 때마다 API 목록에서 최신 것을 고른다.
+# (필요하면 TEXT_MODELS / IMAGE_MODELS / TTS_MODELS 환경변수로 맨 앞에 지정 가능)
+TEXT_MODELS, IMAGE_MODELS, TTS_MODELS = [], [], []
 VOICES = {"KO": "ko-KR-SunHiNeural", "EN": "en-US-JennyNeural", "HI": "hi-IN-SwaraNeural"}
 FONTS = {"KO": "Noto Sans CJK KR", "EN": "Noto Sans", "HI": "Noto Sans Devanagari"}
 API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
@@ -42,6 +42,44 @@ def log(msg):
 
 
 # ---------------- Gemini ----------------
+def _ver(name):
+    m = re.search(r"gemini-(\d+(?:\.\d+)?)", name)
+    return float(m.group(1)) if m else 0.0
+
+
+def discover_models():
+    """API에 있는 모델 목록에서 대본·그림·음성용 최신 모델을 고른다."""
+    names = []
+    try:
+        url = "https://generativelanguage.googleapis.com/v1beta/models"
+        tok = None
+        for _ in range(10):
+            r = requests.get(url, params={"key": KEY, "pageSize": 1000, **({"pageToken": tok} if tok else {})}, timeout=60)
+            r.raise_for_status()
+            j = r.json()
+            for m in j.get("models", []):
+                if "generateContent" in m.get("supportedGenerationMethods", []):
+                    names.append(m["name"].split("/", 1)[-1])
+            tok = j.get("nextPageToken")
+            if not tok:
+                break
+    except Exception as e:  # noqa
+        log(f"모델 목록 조회 실패: {str(e)[:150]}")
+    bad = ("tts", "image", "audio", "live", "embedding", "thinking", "lite", "exp", "8b", "computer", "robotics", "nano")
+    text = sorted([n for n in names if n.startswith("gemini-") and "flash" in n and not any(b in n for b in bad)],
+                  key=lambda n: (_ver(n), "preview" not in n), reverse=True)
+    text += [n for n in names if n.startswith("gemini-") and "pro" in n and not any(b in n for b in bad)][:2]
+    image = sorted([n for n in names if n.startswith("gemini-") and "image" in n], key=_ver, reverse=True)
+    tts = sorted([n for n in names if n.startswith("gemini-") and "tts" in n], key=lambda n: (_ver(n), "flash" in n), reverse=True)
+
+    def pick(env, found, fallback):
+        out = [x.strip() for x in os.environ.get(env, "").split(",") if x.strip()] + found + fallback
+        return list(dict.fromkeys(out))[:4]
+    TEXT_MODELS[:] = pick("TEXT_MODELS", text, ["gemini-flash-latest"])
+    IMAGE_MODELS[:] = pick("IMAGE_MODELS", image, [])[:2]
+    TTS_MODELS[:] = pick("TTS_MODELS", tts, [])[:2]
+    log(f"모델: 대본 {TEXT_MODELS[:2]} · 그림 {IMAGE_MODELS[:1]} · 음성 {TTS_MODELS[:1]}")
+
 def gemini(model, body, timeout=120):
     r = requests.post(API.format(m=model), params={"key": KEY}, json=body, timeout=timeout)
     if r.status_code != 200:
@@ -326,6 +364,7 @@ def main():
     today = dt.datetime.now(KST).strftime("%Y-%m-%d")
     if any(h["date"] == today for h in hist["done"]) and os.environ.get("FORCE") != "1":
         print("오늘 회차는 이미 만들었습니다."); return
+    discover_models()
     ep = SERIES.get("firstEpisode", 1) + len(hist["done"])
     pipeline = f"auto-{today.replace('-', '')}"
     topic = pick_topic(hist)
