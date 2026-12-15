@@ -1,0 +1,69 @@
+name: shorts-daily
+
+on:
+  schedule:
+    - cron: "7 21 * * *"      # 매일 06:07 KST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "오늘 이미 만들었어도 한 번 더 만들기 (1)"
+        required: false
+        default: "0"
+      dry_run:
+        description: "Apps Script로 보내지 않고 시험만 (1)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-daily
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 도구 설치 (ffmpeg, 한글·힌디어 글꼴)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-core > /dev/null
+          fc-cache -f > /dev/null
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 파이썬 패키지
+        run: pip install -q requests pillow edge-tts
+
+      - name: 오늘 회차 만들기
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HUB_WEBAPP_URL: ${{ secrets.HUB_WEBAPP_URL }}
+          HUB_SECRET: ${{ secrets.HUB_SECRET }}
+          FORCE: ${{ github.event.inputs.force || '0' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python factory/make.py
+
+      - name: 결과물 보관 (7일)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-${{ github.run_id }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: 만든 주제 기록
+        if: success()
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add state/history.json
+          git diff --cached --quiet || git commit -m "회차 기록 $(TZ=Asia/Seoul date +%F)"
+          git push
