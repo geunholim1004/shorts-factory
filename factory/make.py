@@ -68,9 +68,7 @@ def discover_models():
     bad = ("tts", "image", "audio", "live", "embedding", "thinking", "lite", "exp", "8b", "computer", "robotics", "nano")
     text = sorted([n for n in names if n.startswith("gemini-") and "flash" in n and not any(b in n for b in bad)],
                   key=lambda n: (_ver(n), "preview" not in n), reverse=True)
-    lite = sorted([n for n in names if n.startswith("gemini-") and "flash-lite" in n and not any(b in n for b in bad if b != "lite")],
-                  key=_ver, reverse=True)
-    text = text[:2] + lite[:1] + text[2:3]     # 혼잡할 때를 대비해 가벼운 lite 모델도 섞는다
+    text += [n for n in names if n.startswith("gemini-") and "pro" in n and not any(b in n for b in bad)][:2]
     image = sorted([n for n in names if n.startswith("gemini-") and "image" in n], key=_ver, reverse=True)
     tts = sorted([n for n in names if n.startswith("gemini-") and "tts" in n], key=lambda n: (_ver(n), "flash" in n), reverse=True)
 
@@ -90,20 +88,18 @@ def gemini(model, body, timeout=120):
 
 
 def gemini_json(prompt):
-    errs, start = [], time.time()
+    errs = []
     # 503(서버 혼잡)·429(한도)·시간 초과는 잠깐 쉬었다가 모델을 돌아가며 다시 시도한다 (최대 약 6분)
     for rnd, wait in enumerate([0, 30, 60, 120]):
         if wait:
             log(f"Gemini 혼잡 → {wait}초 쉬고 다시 시도 ({rnd + 1}/4)")
             time.sleep(wait)
         for m in TEXT_MODELS:
-            if time.time() - start > 540:          # 대본에는 최대 9분만 쓴다 (전체 제한 18분 보호)
-                raise RuntimeError("대본 생성 실패(9분 초과):\n" + "\n".join(errs[-8:]))
             try:
                 res = gemini(m.strip(), {
                     "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
-                }, timeout=150)
+                }, timeout=90)
                 txt = res["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(txt), m
             except Exception as e:  # noqa
@@ -115,28 +111,19 @@ def gemini_json(prompt):
     raise RuntimeError("대본 생성 실패:\n" + "\n".join(errs[-8:]))
 
 
-IMAGE_OFF = []   # 한 번 혼잡·시간초과가 나면 그 회차에서는 그림 생성을 더 시도하지 않는다 (시간 보호)
-
-
 def gemini_image(prompt):
-    if IMAGE_OFF:
-        return None
     for m in IMAGE_MODELS:
         try:
             res = gemini(m.strip(), {
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]},
-            }, timeout=100)
+            }, timeout=180)
             for p in res["candidates"][0]["content"]["parts"]:
                 d = p.get("inlineData") or p.get("inline_data")
                 if d and d.get("data"):
                     return base64.b64decode(d["data"])
         except Exception as e:  # noqa
             log(f"그림 모델 {m} 실패: {str(e)[:120]}")
-            if any(k in str(e) for k in ("503", "UNAVAILABLE", "timed out", "429")):
-                IMAGE_OFF.append(1)
-                log("그림 서버 혼잡 → 이번 회차는 기본 배경으로 만듦")
-                return None
     return None
 
 
@@ -197,26 +184,7 @@ def validate(s):
     return errs
 
 
-def prewritten(topic, ep):
-    """series.json 의 scripts 에 미리 써 둔 대본이 있으면 그것을 쓴다 (Gemini가 붐벼도 제작 가능)."""
-    s = (SERIES.get("scripts") or {}).get(topic)
-    if not s:
-        return None
-    s = json.loads(json.dumps(s, ensure_ascii=False).replace("{ep}", str(ep)))
-    s.setdefault("topic", topic)
-    errs = validate(s)
-    if errs:
-        log(f"미리 쓴 대본 형식 오류 {errs} → Gemini로 새로 씀")
-        return None
-    s["model"] = "prewritten (Claude)"
-    log("미리 써 둔 대본 사용")
-    return s
-
-
 def make_script(topic, ep):
-    s = prewritten(topic, ep)
-    if s:
-        return s
     for attempt in range(3):
         s, model = gemini_json(SCRIPT_PROMPT.format(topic=topic, ep=ep, aud=SERIES["audience"]))
         errs = validate(s)
@@ -228,38 +196,17 @@ def make_script(topic, ep):
 
 
 # ---------------- 그림 ----------------
-def _font(size):
-    from PIL import ImageFont
-    try:
-        path = subprocess.run(["fc-match", "-f", "%{file}", "Noto Sans CJK KR:style=Bold"], capture_output=True, text=True).stdout
-        return ImageFont.truetype(path, size)
-    except Exception:  # noqa
-        return ImageFont.load_default()
-
-
-def fallback_card(path, idx, label=""):
-    """그림 생성이 안 될 때 쓰는 기본 배경: 그라데이션 + 칩 회로 무늬 + 큰 핵심어."""
-    pal = [((10, 22, 60), (0, 150, 210)), ((36, 10, 66), (190, 60, 210)), ((4, 44, 40), (30, 190, 140))][idx % 3]
+def fallback_card(path, idx):
+    pal = [((14, 30, 70), (0, 170, 220)), ((40, 10, 70), (200, 70, 220)), ((5, 50, 45), (40, 210, 150))][idx % 3]
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
     for y in range(H):
         t = y / H
         d.line([(0, y), (W, y)], fill=tuple(int(pal[0][i] * (1 - t) + pal[1][i] * t) for i in range(3)))
-    line = (255, 255, 255)
-    for i in range(9):   # 칩 회로 무늬
-        y = 260 + i * 150
-        d.line([(0, y), (220, y), (260, y + 40), (W - 260, y + 40), (W - 220, y), (W, y)], fill=line, width=2)
-        d.ellipse([255, y + 33, 269, y + 47], outline=line, width=2)
-        d.ellipse([W - 269, y + 33, W - 255, y + 47], outline=line, width=2)
-    img = img.filter(ImageFilter.GaussianBlur(1.2))
-    if label:
-        d = ImageDraw.Draw(img)
-        f = _font(170 if len(label) <= 6 else 120)
-        bb = d.textbbox((0, 0), label, font=f)
-        x, y = (W - (bb[2] - bb[0])) // 2, 640
-        pad = 60
-        d.rounded_rectangle([x - pad, y - pad + bb[1], x + bb[2] - bb[0] + pad, y + bb[3] + pad], radius=48, fill=(0, 0, 0))
-        d.text((x, y), label, font=f, fill=(255, 255, 255))
+    for i in range(14):   # 칩 회로 느낌의 선
+        x = 80 + i * 70
+        d.line([(x, 300), (x, 1500)], fill=(255, 255, 255), width=2)
+    img = img.filter(ImageFilter.GaussianBlur(1.5))
     img.save(path)
 
 
@@ -279,8 +226,8 @@ def make_images(scenes, work):
             l, t = (im.width - W) // 2, (im.height - H) // 2
             im.crop((l, t, l + W, t + H)).save(p)
         else:
-            log(f"장면 {i+1}: 그림 없음 → 기본 배경 사용")
-            fallback_card(p, i, sc.get("label", ""))
+            log(f"장면 {i+1}: 그림 생성 실패 → 기본 배경 사용")
+            fallback_card(p, i)
         paths.append(p)
     return paths
 
