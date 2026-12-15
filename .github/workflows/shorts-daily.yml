@@ -3,6 +3,8 @@ name: shorts-daily
 on:
   schedule:
     - cron: "7 21 * * *"      # 매일 06:07 KST
+    - cron: "7 0 * * *"       # 09:07 KST (06시에 실패했을 때만 다시 만듦)
+    - cron: "7 3 * * *"       # 12:07 KST (마지막 시도, 실패하면 메일)
   workflow_dispatch:
     inputs:
       force:
@@ -55,6 +57,7 @@ jobs:
           HUB_SECRET: ${{ secrets.HUB_SECRET }}
           FORCE: ${{ github.event.inputs.force || '0' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          RUN_EVENT: ${{ github.event_name }}
         run: python factory/make.py
 
       - name: 결과물 보관 (7일)
