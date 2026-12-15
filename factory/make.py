@@ -88,20 +88,27 @@ def gemini(model, body, timeout=120):
 
 
 def gemini_json(prompt):
-    last = None
-    for m in TEXT_MODELS:
-        for attempt in range(2):
+    errs = []
+    # 503(서버 혼잡)·429(한도)·시간 초과는 잠깐 쉬었다가 모델을 돌아가며 다시 시도한다 (최대 약 6분)
+    for rnd, wait in enumerate([0, 30, 60, 120]):
+        if wait:
+            log(f"Gemini 혼잡 → {wait}초 쉬고 다시 시도 ({rnd + 1}/4)")
+            time.sleep(wait)
+        for m in TEXT_MODELS:
             try:
                 res = gemini(m.strip(), {
                     "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
-                })
+                }, timeout=90)
                 txt = res["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(txt), m
             except Exception as e:  # noqa
-                last = e
-                time.sleep(5)
-    raise RuntimeError(f"대본 생성 실패: {last}")
+                s = str(e)
+                kind = "한도 초과(429)" if ("429" in s or "RESOURCE_EXHAUSTED" in s) else \
+                       "서버 혼잡(503)" if ("503" in s or "UNAVAILABLE" in s) else \
+                       "없는 모델(404)" if "404" in s else "기타"
+                errs.append(f"{m}: {kind} {s[:120]}")
+    raise RuntimeError("대본 생성 실패:\n" + "\n".join(errs[-8:]))
 
 
 def gemini_image(prompt):
@@ -415,7 +422,9 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         # 실패도 Edward에게 메일로 알린다 (Apps Script가 있을 때)
-        if WEBAPP and SECRET and not DRY:
+        # 정기 실행은 하루 3번(06·09·12시) 시도한다. 앞의 두 번은 조용히 넘어가고, 마지막(12시)이나 수동 실행 실패만 메일로 알린다.
+        last_try = os.environ.get("GITHUB_EVENT_NAME") != "schedule" or dt.datetime.now(KST).hour >= 12
+        if WEBAPP and SECRET and not DRY and last_try:
             try:
                 post({"kind": "error", "error": str(e)[:1500], "notes": notes[-10:]})
             except Exception:
