@@ -4,39 +4,158 @@
     "EN": "Silicon in Seconds",
     "HI": "20 सेकंड में सेमीकंडक्टर"
   },
-  "seriesLine": "20초 반도체 강의 (KO/EN/HI)",
+  "seriesLine": "Silicon in Seconds · 20초 반도체 강의 (KO/EN/HI)",
   "channel": "Silicon in Seconds",
-  "audience": "반도체를 처음 배우는 일반인과 학생",
+  "audience": "반도체를 모르는 일반인. 일상에서 생기는 궁금증(컴퓨터·휴대폰·자동차)에서 출발한다. 영어판이 공개용이므로 영어 대본을 가장 자연스럽게 쓴다.",
+  "firstEpisode": 3,
   "backlog": [
-    "SRAM과 DRAM은 무엇이 다를까",
-    "NAND 플래시는 전원이 꺼져도 어떻게 기억할까",
-    "트랜지스터는 어떻게 스위치가 될까",
-    "웨이퍼 한 장에서 칩이 몇 개 나올까",
-    "포토리소그래피: 빛으로 회로를 찍는 법",
-    "EUV는 왜 그렇게 비쌀까",
-    "HBM은 왜 AI 칩 옆에 쌓을까",
-    "DDR4와 DDR5는 무엇이 다를까",
-    "캐시 메모리는 왜 CPU 안에 있을까",
-    "메모리 대역폭과 지연시간의 차이",
-    "ECC 메모리는 오류를 어떻게 고칠까",
-    "나노미터 공정 숫자의 진짜 의미",
-    "CMOS: 전기를 아끼는 회로의 비밀",
-    "반도체는 왜 클린룸에서 만들까",
-    "실리콘은 왜 반도체의 재료가 됐을까",
-    "도핑: 불순물을 넣어 전기를 조절하는 법",
-    "무어의 법칙은 아직 살아 있을까",
-    "3D NAND: 메모리를 위로 쌓는 이유",
+    "RAM이 부족하면 왜 컴퓨터가 느려질까",
+    "시동을 끄면 차는 어디에 정보를 기억할까",
+    "노트북 RAM, 왜 어떤 모델은 추가할 수 없을까",
+    "휴대폰 저장공간과 RAM은 무엇이 다를까",
     "SSD는 하드디스크보다 왜 빠를까",
-    "칩렛: 큰 칩을 여러 조각으로 나누는 이유",
-    "패키징: 칩을 포장하는 기술이 중요한 이유",
+    "USB 메모리는 전원 없이 어떻게 기억할까",
     "GPU는 CPU와 무엇이 다를까",
-    "전력 반도체는 전기차에서 무슨 일을 할까",
-    "이미지 센서는 빛을 어떻게 전기로 바꿀까",
-    "수율: 불량을 줄이는 싸움",
-    "LPDDR: 스마트폰 메모리는 왜 따로 있을까",
-    "메모리 컨트롤러는 무슨 일을 할까",
-    "열과 반도체: 칩이 뜨거워지면 생기는 일",
-    "양자 터널링: 트랜지스터가 작아질수록 생기는 문제"
+    "AI 칩 옆에는 왜 HBM 메모리를 쌓을까",
+    "휴대폰이 뜨거워지면 왜 느려질까",
+    "DDR4와 DDR5, 바꾸면 체감될까",
+    "칩 하나에 트랜지스터가 몇 개나 들어갈까",
+    "트랜지스터는 어떻게 스위치가 될까",
+    "3나노 같은 공정 숫자는 무엇을 뜻할까",
+    "반도체는 왜 먼지 하나 없는 클린룸에서 만들까",
+    "모래가 어떻게 칩이 될까",
+    "빛으로 회로를 찍는다는 게 무슨 뜻일까",
+    "EUV 장비는 왜 그렇게 비쌀까",
+    "캐시 메모리는 왜 CPU 안에 있을까",
+    "ECC 메모리는 오류를 어떻게 고칠까",
+    "전기차에서 전력 반도체는 무슨 일을 할까",
+    "카메라 센서는 빛을 어떻게 사진으로 바꿀까",
+    "SRAM과 DRAM은 무엇이 다를까",
+    "3D NAND: 메모리를 위로 쌓는 이유",
+    "칩렛: 큰 칩을 여러 조각으로 나누는 이유",
+    "무어의 법칙은 아직 살아 있을까"
   ],
-  "firstEpisode": 3
+  "scripts": {
+    "RAM이 부족하면 왜 컴퓨터가 느려질까": {
+      "analogy": "RAM은 책상, SSD는 복도 끝 서랍장",
+      "facts": [
+        "RAM 접근은 나노초 단위, SSD 접근은 마이크로초 단위라 수백~수천 배 느리다",
+        "메모리가 부족하면 운영체제가 쓰지 않는 데이터를 저장장치(스왑·페이지 파일)로 옮긴다",
+        "옮긴 데이터를 다시 쓸 때마다 저장장치에서 읽어 와야 해서 느려진다"
+      ],
+      "sources": [
+        {"title": "Memory paging (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Memory_paging"},
+        {"title": "Random-access memory (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Random-access_memory"}
+      ],
+      "scenes": [
+        {"label": "RAM", "prompt": "a tidy glowing desk representing computer memory, floating document cards within easy reach, fast and bright, blue tones"},
+        {"label": "RAM → SSD", "prompt": "an overflowing desk with papers sliding off toward a distant filing cabinet at the end of a long hallway"},
+        {"label": "SLOW", "prompt": "a tired little robot running back and forth between a desk and a far cabinet, motion blur, warm light"}
+      ],
+      "langs": {
+        "EN": {
+          "title": "Why Does Your PC Slow Down When RAM Runs Out? #Shorts",
+          "narration": "Your RAM is like a desk. Everything you're working on sits right there, ready in nanoseconds. Open too many tabs and the desk fills up, so your computer shoves papers into a cabinet down the hall: your SSD. Every trip back takes far longer. That's the slowdown you feel.",
+          "captions": ["RAM = your desk", "Desk full → pushed to SSD", "Every trip = slowdown"],
+          "description": "RAM is your computer's desk. When it fills up, data gets pushed out to the much slower SSD (swap), and every trip back costs time.\nMore RAM means fewer trips.",
+          "tags": ["RAM", "computer", "SSD", "memory", "swap", "semiconductor"]
+        },
+        "KO": {
+          "title": "램이 부족하면 왜 컴퓨터가 느려질까? 20초 반도체 {ep}편 #Shorts",
+          "narration": "램은 책상이에요. 지금 쓰는 자료를 바로 옆에 두고 순식간에 꺼내 쓰죠. 탭을 너무 많이 열면 책상이 꽉 차서, 컴퓨터는 자료를 복도 끝 서랍장, 즉 SSD로 옮겨요. 다시 꺼내러 갈 때마다 훨씬 오래 걸리죠. 그게 느려지는 이유예요.",
+          "captions": ["램 = 책상", "꽉 차면 SSD로 옮김", "왕복할수록 느려져요"],
+          "description": "램은 컴퓨터의 책상이에요. 꽉 차면 자료를 훨씬 느린 SSD(스왑)로 옮기고, 다시 가져올 때마다 시간이 들어요.\n램이 넉넉하면 왕복이 줄어요.",
+          "tags": ["램", "RAM", "컴퓨터", "SSD", "반도체"]
+        },
+        "HI": {
+          "title": "RAM भर जाने पर कंप्यूटर धीमा क्यों हो जाता है? #Shorts",
+          "narration": "आपकी RAM एक डेस्क जैसी है। जिस चीज़ पर आप काम कर रहे हैं, वह यहीं पास रहती है और पल भर में मिल जाती है। बहुत सारे टैब खोलने पर डेस्क भर जाती है, तो कंप्यूटर सामान को दूर की अलमारी, यानी SSD में रख देता है। हर बार वहाँ जाना बहुत धीमा है।",
+          "captions": ["RAM = आपकी डेस्क", "डेस्क भरी → SSD में", "हर चक्कर = धीमापन"],
+          "description": "RAM कंप्यूटर की डेस्क है। भर जाने पर डेटा धीमी SSD में चला जाता है, और हर बार वापस लाने में समय लगता है।\nज़्यादा RAM यानी कम चक्कर।",
+          "tags": ["RAM", "कंप्यूटर", "SSD", "मेमोरी", "semiconductor"]
+        }
+      }
+    },
+    "시동을 끄면 차는 어디에 정보를 기억할까": {
+      "analogy": "D램은 전원이 꺼지면 지워지는 화이트보드, 플래시·EEPROM은 전원 없이도 남는 노트",
+      "facts": [
+        "DRAM은 휘발성이라 전원이 끊기면 데이터가 사라진다",
+        "플래시 메모리와 EEPROM은 비휘발성이라 전원 없이도 데이터를 유지한다",
+        "일부 차량 제어기는 배터리 상시 전원으로 설정·학습값을 유지해, 배터리를 분리하면 시계 등이 초기화될 수 있다"
+      ],
+      "sources": [
+        {"title": "Flash memory (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Flash_memory"},
+        {"title": "EEPROM (Wikipedia)", "url": "https://en.wikipedia.org/wiki/EEPROM"},
+        {"title": "Electronic control unit (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Electronic_control_unit"}
+      ],
+      "scenes": [
+        {"label": "DRAM", "prompt": "a car dashboard at night going dark, a glowing whiteboard inside the car fading to blank"},
+        {"label": "FLASH", "prompt": "a small notebook glowing inside a car computer box, keeping notes safe while the car is off"},
+        {"label": "12V", "prompt": "a car battery with a thin glowing wire keeping a tiny clock and memory chip alive in the dark"}
+      ],
+      "langs": {
+        "EN": {
+          "title": "Your Car Is Off. So Where Does It Remember Things? #Shorts",
+          "narration": "Turn off your car and the DRAM in its computers forgets everything, because it needs power. So what remembers your seat position and error codes? Flash memory and EEPROM keep data with no power. And some memory stays alive on the battery. That's why a dead battery can reset your clock.",
+          "captions": ["DRAM forgets without power", "Flash & EEPROM remember", "Battery keeps some alive"],
+          "description": "Cars use several kinds of memory. DRAM forgets when power is cut, flash and EEPROM keep data with no power, and some settings live on battery power.\nThat's why a dead battery can reset your clock.",
+          "tags": ["car", "DRAM", "flash memory", "EEPROM", "automotive", "semiconductor"]
+        },
+        "KO": {
+          "title": "시동을 끄면 차는 어디에 기억할까? 20초 반도체 {ep}편 #Shorts",
+          "narration": "시동을 끄면 차 안 컴퓨터의 D램은 전원이 없어 모든 걸 잊어요. 그럼 시트 위치와 고장 기록은 누가 기억할까요? 전원 없이도 데이터를 지키는 플래시와 EEPROM이에요. 일부는 배터리 전기로 유지돼서, 배터리가 방전되면 시계가 초기화되기도 해요.",
+          "captions": ["D램은 전원 끄면 잊음", "플래시·EEPROM이 기억", "일부는 배터리로 유지"],
+          "description": "자동차에는 여러 종류의 메모리가 있어요. D램은 전원이 끊기면 잊고, 플래시와 EEPROM은 전원 없이도 기억하고, 일부 설정은 배터리 전기로 유지돼요.\n배터리가 방전되면 시계가 초기화되는 이유예요.",
+          "tags": ["자동차", "D램", "플래시메모리", "EEPROM", "반도체"]
+        },
+        "HI": {
+          "title": "गाड़ी बंद होने पर वह बातें कहाँ याद रखती है? #Shorts",
+          "narration": "गाड़ी बंद करते ही उसके कंप्यूटर की DRAM सब भूल जाती है, क्योंकि उसे बिजली चाहिए। तो सीट की पोज़िशन और खराबी के कोड कौन याद रखता है? फ्लैश मेमोरी और EEPROM, जो बिना बिजली के भी डेटा रखती हैं। कुछ मेमोरी बैटरी से चालू रहती है, इसलिए बैटरी खत्म होने पर घड़ी रीसेट हो सकती है।",
+          "captions": ["बिजली नहीं → DRAM भूलती है", "फ्लैश व EEPROM याद रखते हैं", "कुछ बैटरी से चालू"],
+          "description": "गाड़ी में कई तरह की मेमोरी होती है। बिजली कटते ही DRAM भूल जाती है, फ्लैश और EEPROM बिना बिजली के डेटा रखते हैं, और कुछ सेटिंग्स बैटरी से चालू रहती हैं।",
+          "tags": ["car", "DRAM", "फ्लैश मेमोरी", "EEPROM", "semiconductor"]
+        }
+      }
+    },
+    "노트북 RAM, 왜 어떤 모델은 추가할 수 없을까": {
+      "analogy": "슬롯에 꽂는 램은 갈아 끼우는 건전지, 납땜한 램은 본체에 붙은 배터리",
+      "facts": [
+        "일부 노트북은 SO-DIMM 슬롯이 있어 램을 교체·추가할 수 있다",
+        "얇은 노트북은 저전력 LPDDR 칩을 메인보드(프로세서 근처)에 납땜하는 경우가 많다",
+        "배선이 짧으면 전력·공간에 유리하고 고속 동작에 유리하지만 나중에 용량을 늘릴 수 없다"
+      ],
+      "sources": [
+        {"title": "LPDDR (Wikipedia)", "url": "https://en.wikipedia.org/wiki/LPDDR"},
+        {"title": "SO-DIMM (Wikipedia)", "url": "https://en.wikipedia.org/wiki/SO-DIMM"}
+      ],
+      "scenes": [
+        {"label": "SO-DIMM", "prompt": "an open laptop bottom showing a memory stick sliding into a slot, clean bright workshop"},
+        {"label": "LPDDR", "prompt": "memory chips permanently fused onto a thin laptop board right next to the processor, glowing short paths"},
+        {"label": "CHECK", "prompt": "a shopper holding a magnifying glass over a laptop spec sheet with checkmarks, no readable text"}
+      ],
+      "langs": {
+        "EN": {
+          "title": "Why Can't You Add RAM to Some Laptops? #Shorts",
+          "narration": "Some laptops keep RAM on sticks in slots you can swap. Thin ones often solder low-power LPDDR chips right next to the processor. Shorter wires save power and space and run fast, but you can't add more later. So before you buy, check the spec sheet: soldered, or SO-DIMM?",
+          "captions": ["Slots = upgradeable", "Soldered LPDDR = fixed", "Check: soldered or SO-DIMM?"],
+          "description": "Upgradeable laptops use SO-DIMM slots. Many thin laptops solder low-power LPDDR memory next to the processor to save power and space, so you can't add more later.\nCheck the spec sheet before you buy.",
+          "tags": ["laptop", "RAM", "LPDDR", "SO-DIMM", "upgrade", "semiconductor"]
+        },
+        "KO": {
+          "title": "노트북 램, 왜 어떤 모델은 못 늘릴까? 20초 반도체 {ep}편 #Shorts",
+          "narration": "어떤 노트북은 램을 슬롯에 꽂아서 바꿀 수 있어요. 하지만 얇은 노트북은 저전력 LPDDR 칩을 프로세서 바로 옆에 납땜해요. 선이 짧아 전기와 공간을 아끼고 빠르지만, 나중에 늘릴 수는 없죠. 사기 전에 사양표에서 온보드인지 SO-DIMM인지 확인하세요.",
+          "captions": ["슬롯 = 업그레이드 가능", "납땜 LPDDR = 고정", "온보드? SO-DIMM? 확인"],
+          "description": "업그레이드되는 노트북은 SO-DIMM 슬롯을 써요. 얇은 노트북은 전기와 공간을 아끼려고 LPDDR 램을 프로세서 옆에 납땜해서 나중에 늘릴 수 없어요.\n사기 전에 사양표를 확인하세요.",
+          "tags": ["노트북", "램", "LPDDR", "업그레이드", "반도체"]
+        },
+        "HI": {
+          "title": "कुछ लैपटॉप में RAM क्यों नहीं बढ़ा सकते? #Shorts",
+          "narration": "कुछ लैपटॉप में RAM स्टिक स्लॉट में लगी होती है, जिसे बदला जा सकता है। पतले लैपटॉप अक्सर कम बिजली वाली LPDDR चिप्स को प्रोसेसर के पास ही सोल्डर कर देते हैं। छोटे तार बिजली और जगह बचाते हैं और तेज़ चलते हैं, पर बाद में RAM नहीं बढ़ा सकते। खरीदने से पहले स्पेक शीट देखें।",
+          "captions": ["स्लॉट = बढ़ा सकते हैं", "सोल्डर्ड LPDDR = तय", "जाँचें: soldered या SO-DIMM?"],
+          "description": "जिन लैपटॉप में SO-DIMM स्लॉट होते हैं, उनमें RAM बढ़ाई जा सकती है। कई पतले लैपटॉप बिजली और जगह बचाने के लिए LPDDR RAM को प्रोसेसर के पास सोल्डर करते हैं।",
+          "tags": ["laptop", "RAM", "LPDDR", "SO-DIMM", "upgrade"]
+        }
+      }
+    }
+  }
 }
