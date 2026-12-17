@@ -5,6 +5,12 @@
       "topic": "RAM이 부족하면 왜 컴퓨터가 느려질까",
       "pipeline": "auto-20261216",
       "episode": 3
+    },
+    {
+      "date": "2026-12-17",
+      "topic": "시동을 끄면 차는 어디에 정보를 기억할까",
+      "pipeline": "auto-20261217",
+      "episode": 4
     }
   ]
 }
