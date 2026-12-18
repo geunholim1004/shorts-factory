@@ -11,6 +11,12 @@
       "topic": "시동을 끄면 차는 어디에 정보를 기억할까",
       "pipeline": "auto-20261217",
       "episode": 4
+    },
+    {
+      "date": "2026-12-18",
+      "topic": "노트북 RAM, 왜 어떤 모델은 추가할 수 없을까",
+      "pipeline": "auto-20261218",
+      "episode": 5
     }
   ]
 }
