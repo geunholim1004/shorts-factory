@@ -29,6 +29,12 @@
       "topic": "SSD는 하드디스크보다 왜 빠를까",
       "pipeline": "auto-20261220",
       "episode": 7
+    },
+    {
+      "date": "2026-12-21",
+      "topic": "USB 메모리는 전원 없이 어떻게 기억할까",
+      "pipeline": "auto-20261221",
+      "episode": 8
     }
   ]
 }
