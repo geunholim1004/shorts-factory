@@ -35,6 +35,12 @@
       "topic": "USB 메모리는 전원 없이 어떻게 기억할까",
       "pipeline": "auto-20261221",
       "episode": 8
+    },
+    {
+      "date": "2026-12-22",
+      "topic": "GPU는 CPU와 무엇이 다를까",
+      "pipeline": "auto-20261222",
+      "episode": 9
     }
   ]
 }
