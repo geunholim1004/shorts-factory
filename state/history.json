@@ -41,6 +41,12 @@
       "topic": "GPU는 CPU와 무엇이 다를까",
       "pipeline": "auto-20261222",
       "episode": 9
+    },
+    {
+      "date": "2026-12-23",
+      "topic": "AI 칩 옆에는 왜 HBM 메모리를 쌓을까",
+      "pipeline": "auto-20261223",
+      "episode": 10
     }
   ]
 }
