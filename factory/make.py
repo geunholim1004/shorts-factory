@@ -12,6 +12,8 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parent.parent
 SERIES = json.loads((ROOT / "factory/series.json").read_text(encoding="utf-8"))
 HIST_PATH = ROOT / "state/history.json"
@@ -340,6 +342,40 @@ def check_video(path):
                 "bytes": path.stat().st_size}
 
 
+# ---------------- 칩 시티 스튜디오 (애니메이션) ----------------
+def studio_tts(work):
+    def speak(text, lang, name):
+        raw = work / f"raw_{name}.mp3"
+        for wait in (0, 5):
+            time.sleep(wait)
+            try:
+                tts_edge(text, VOICES[lang], raw)
+                if duration(raw) > 0.4:
+                    return raw
+                err = "음성이 비어 있음"
+            except Exception as e:  # noqa
+                err = str(e)[:80]
+        log(f"{lang} 기본 음성 실패({err}) → Gemini 음성")
+        raw = work / f"raw_{name}.wav"
+        if not tts_gemini(text, lang, raw):
+            raise RuntimeError(f"{lang} 음성 생성 실패")
+        return raw
+    return speak
+
+
+def make_studio(topic, ep, hist, work, target):
+    """새 방식. 돌려주는 값: (대본 s, 투입함 파일). 실패하면 예외 → 예전 방식으로 만든다."""
+    import studio
+    used = {h["topic"] for h in hist["done"]}
+    recent = [h.get("format", "") for h in hist["done"]]
+    root = None if os.environ.get("NO_INBOX") == "1" else ROOT
+    s, pack = studio.story(topic, ep, recent, SERIES["audience"], gemini_json, log, root, used)
+    studio.film_all(s, ep, SERIES["series"], work, target, studio_tts(work), duration, log)
+    for L in LANGS:
+        s["langs"][L]["narration"] = " ".join(s["langs"][L]["lines"])
+    return s, pack
+
+
 # ---------------- 전송 ----------------
 def post(payload):
     for attempt in range(3):
@@ -376,17 +412,26 @@ def main():
     pipeline = f"auto-{today.replace('-', '')}"
     topic = pick_topic(hist)
     log(f"주제: {topic} ({ep}편, {pipeline})")
-    s = make_script(topic, ep)
     OUT.mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp())
-    images = make_images(s["scenes"], work)
+    target = lambda L: OUT / f"{today}_{pipeline}_{L}.mp4"  # noqa: E731
+    s = pack = None
+    if os.environ.get("STUDIO", "1") != "0":
+        try:
+            s, pack = make_studio(topic, ep, hist, work, target)
+            topic = s["topic"]
+        except Exception as e:  # noqa
+            log(f"애니메이션 제작 실패 → 예전 방식으로 만듦: {str(e)[:200]}")
+            s = None
+    if s is None:
+        s = make_script(topic, ep)
+        images = make_images(s["scenes"], work)
+        for L in LANGS:
+            voice, total = make_voice(s["langs"][L]["narration"], L, work)
+            compose(images, voice, total, s["langs"][L]["captions"], L, target(L), work, f"{SERIES['series'][L]} · {ep}")
     results = []
     for L in LANGS:
-        x = s["langs"][L]
-        voice, total = make_voice(x["narration"], L, work)
-        out = OUT / f"{today}_{pipeline}_{L}.mp4"
-        label = f"{SERIES['series'][L]} · {ep}"
-        compose(images, voice, total, x["captions"], L, out, work, label)
+        x, out = s["langs"][L], target(L)
         ok, info = check_video(out)
         log(f"{L}: {info} {'OK' if ok else '점검 실패'}")
         meta = {"title": x["title"], "description": description(s, L), "tags": [t.lstrip('#') for t in x["tags"]][:8],
@@ -397,7 +442,7 @@ def main():
     if not all(r[3] for r in results):
         raise RuntimeError("영상 점검 실패: " + ", ".join(r[0] for r in results if not r[3]))
     review = {"pipeline": pipeline, "topic": topic, "episode": ep, "date": today, "model": s.get("model"),
-              "analogy": s.get("analogy"), "facts": s.get("facts", []), "sources": s["sources"], "notes": notes,
+              "analogy": s.get("analogy"), "format": s.get("format"), "score": s.get("score"), "facts": s.get("facts", []), "sources": s["sources"], "notes": notes,
               "langs": {L: {"title": m["title"], "narration": m["narration"], "check": m["check"]} for L, _, m, _ in results}}
     (OUT / f"{today}_{pipeline}_review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8")
     if DRY:
@@ -411,7 +456,10 @@ def main():
     post({"kind": "file", "pipeline": pipeline, "name": f"{today}_{pipeline}_review.json", "mimeType": "application/json",
           "b64": base64.b64encode(json.dumps(review, ensure_ascii=False).encode()).decode()})
     post({"kind": "ready", "pipeline": pipeline, "review": review})
-    hist["done"].append({"date": today, "topic": topic, "pipeline": pipeline, "episode": ep})
+    hist["done"].append({"date": today, "topic": topic, "pipeline": pipeline, "episode": ep, "format": s.get("format", "")})
+    if pack:
+        import studio
+        studio.inbox.done(pack)
     HIST_PATH.parent.mkdir(exist_ok=True)
     HIST_PATH.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print("완료:", pipeline)

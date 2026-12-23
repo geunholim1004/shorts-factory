@@ -16,6 +16,15 @@ on:
         required: false
         default: "0"
 
+      studio:
+        description: "애니메이션 스튜디오 사용 (1), 예전 방식 (0)"
+        required: false
+        default: "1"
+      no_inbox:
+        description: "투입함을 건너뛰고 AI가 새로 기획 (1)"
+        required: false
+        default: "0"
+
 permissions:
   contents: write
 
@@ -47,7 +56,10 @@ jobs:
           python-version: "3.12"
 
       - name: 파이썬 패키지
-        run: pip install -q requests pillow edge-tts
+        run: pip install -q requests pillow edge-tts numpy playwright
+
+      - name: 모듈 점검
+        run: python -m unittest discover -s tests
 
       - name: 오늘 회차 만들기
         timeout-minutes: 18
@@ -57,6 +69,9 @@ jobs:
           HUB_SECRET: ${{ secrets.HUB_SECRET }}
           FORCE: ${{ github.event.inputs.force || '0' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}      # 선택(유료). 없으면 Gemini가 심사도 맡는다
+          STUDIO: ${{ github.event.inputs.studio || '1' }}
+          NO_INBOX: ${{ github.event.inputs.no_inbox || '0' }}
           RUN_EVENT: ${{ github.event_name }}
         run: python factory/make.py
 
@@ -74,6 +89,6 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add state/history.json
+          git add -A state inbox
           git diff --cached --quiet || git commit -m "회차 기록 $(TZ=Asia/Seoul date +%F)"
           git push

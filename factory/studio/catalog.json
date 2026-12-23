@@ -1,0 +1,16 @@
+{
+ "phone":   {"desc":"폰 화면 속 비티. heat>0이면 달아오르고 불꽃. 훅 장면에 좋음","params":{"heat":[0,1,0]},"labels":0},
+ "switches":{"desc":"트랜지스터 스위치 16개가 깜빡임. speed는 깜빡이는 속도 변화, heat는 새는 열","params":{"speed0":[0,1,0.5],"speed1":[0,1,0.8],"heat":[0,1,0]},"labels":0},
+ "heat":    {"desc":"칩이 달아오르고 온도계가 from→to로 움직임(식으면 to가 작게)","params":{"from":[0,1,0.1],"to":[0,1,1]},"labels":1},
+ "traffic": {"desc":"차로 위 데이터 자동차. lanes=차로 수(대역폭), speed0→speed1 (작아지면 브레이크등)","params":{"lanes":[1,6,3],"speed0":[0,1,0.8],"speed1":[0,1,0.8]},"labels":1},
+ "buckets": {"desc":"DRAM 셀을 물컵으로. leak=새는 정도, refresh=장면 동안 다시 채우는 횟수(0이면 안 채움)","params":{"leak":[0,0.9,0.6],"refresh":[0,4,2]},"labels":0},
+ "stack":   {"desc":"칩 층이 위에서 쿵쿵 쌓임(HBM·3D NAND)","params":{"layers":[2,12,8]},"labels":1},
+ "versus":  {"desc":"둘의 달리기 대결. a,b=도달 비율(느낌용이지 정확한 배수가 아님). 이름표 2개 필수","params":{"a":[0.1,1,0.95],"b":[0.1,1,0.3]},"labels":2},
+ "gate":    {"desc":"트랜지스터 문. 열리면 전자들이 지나감. cycles 1=한 번 열림, 2 이상=여닫기 반복","params":{"cycles":[1,4,1]},"labels":1},
+ "scale":   {"desc":"큰 물체에서 칩 속으로 확대. 이름표 [큰 물체, 작은 것] 필수","params":{},"labels":2},
+ "fetch":   {"desc":"책상(가까움)과 창고(멂) 사이를 뛰어 데이터를 가져옴. 이름표 [가까운 곳, 먼 곳] 필수","params":{"distance":[0.1,1,0.9],"trips":[1,5,2]},"labels":2},
+ "bits":    {"desc":"비트 8칸 중 하나가 번개에 맞아 뒤집힘. fix=1이면 비티가 고침(ECC)","params":{"fix":[0,1,1]},"labels":2},
+ "light":   {"desc":"빛이 웨이퍼를 훑으며 회로 무늬를 찍음(노광)","params":{},"labels":0},
+ "puzzle":  {"desc":"칩 조각 4개가 날아와 하나로 맞물림(칩렛)","params":{},"labels":1},
+ "punch":   {"desc":"폭죽과 비티 큰 얼굴. 마지막 결론용","params":{},"labels":1}
+}

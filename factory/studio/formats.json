@@ -1,0 +1,8 @@
+{
+ "disaster":{"ko":"재난 영화","hint":"칩 시티에 위기가 닥치고 마지막에 반전. 예고편처럼 긴박하게","hat":"helmet","pal":{"top":"#3d1245","bot":"#a12f45","a":"#ffb52e","b":"#4a7dff"},"root":45,"bpm":132,"minor":true},
+ "detective":{"ko":"탐정 수사","hint":"평범한 의심 하나를 범인처럼 쫓다가 진짜 범인을 밝힘","hat":"sherlock","pal":{"top":"#10203f","bot":"#1f5a66","a":"#ffcf4a","b":"#6a5bd8"},"root":43,"bpm":104,"minor":true},
+ "race":{"ko":"스포츠 중계","hint":"두 기술을 선수처럼 소개하고 실황 중계. 뜻밖의 승부 조건을 밝힘","hat":"band","pal":{"top":"#15366e","bot":"#1487a8","a":"#b6f23c","b":"#ff6f91"},"root":48,"bpm":144,"minor":false},
+ "kitchen":{"ko":"요리 쇼","hint":"기술을 레시피처럼 재료와 순서로 풀어냄. 능청스럽게","hat":"chef","pal":{"top":"#5a2a14","bot":"#c4622d","a":"#ffe27a","b":"#3fae8c"},"root":50,"bpm":116,"minor":false},
+ "magic":{"ko":"마술쇼","hint":"말이 안 되는 현상을 먼저 보여주고 트릭을 폭로","hat":"wizard","pal":{"top":"#24104f","bot":"#6a35b0","a":"#5ff0d0","b":"#ff7ac0"},"root":46,"bpm":120,"minor":true},
+ "confession":{"ko":"부품의 고백","hint":"칩이나 전자가 1인칭으로 억울함을 털어놓음. 웃기지만 사실은 정확하게","hat":"","pal":{"top":"#123b36","bot":"#2c8c62","a":"#ff9db8","b":"#4a5bd8"},"root":47,"bpm":110,"minor":false}
+}

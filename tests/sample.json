@@ -1,0 +1,14 @@
+{"by":"Claude","topic":"휴대폰이 뜨거워지면 왜 느려질까","format":"disaster","analogy":"뜨거워진 칩 시티가 스스로 브레이크를 밟는다",
+"facts":["트랜지스터가 스위칭할 때마다 전력을 쓰고 그 전력이 열이 된다","대부분의 스마트폰에는 냉각 팬이 없다","온도가 한계에 가까워지면 동작 속도(클럭)를 낮춰 발열을 줄인다(서멀 스로틀링)"],
+"sources":[{"title":"Dynamic frequency scaling (Wikipedia)","url":"https://en.wikipedia.org/wiki/Dynamic_frequency_scaling"},{"title":"Processor power dissipation (Wikipedia)","url":"https://en.wikipedia.org/wiki/Processor_power_dissipation"}],
+"beats":[{"stage":"phone","params":{"heat":1},"mood":"scared"},{"stage":"switches","params":{"speed0":0.4,"speed1":1,"heat":1},"mood":"happy"},{"stage":"heat","params":{"from":0.1,"to":1},"mood":"scared"},{"stage":"traffic","params":{"lanes":3,"speed0":1,"speed1":0.12},"mood":"wow"},{"stage":"punch","params":{},"mood":"smug"}],
+"langs":{
+"EN":{"title":"Your Hot Phone Is Slowing Down On Purpose","description":"Every switch inside a chip makes a little heat. When it builds up, the chip slows itself down to stay safe.\nIt's called thermal throttling.","tags":["phone","overheating","thermal throttling","chip","semiconductor"],
+"lines":["Your phone is slow because it's trying not to cook itself.","Inside, billions of tiny switches flip. And every flip leaks a little heat.","Most phones have no fan. So the heat just piles up.","At the limit, the chip slams the brakes. Fewer flips, less heat.","So when it lags in the sun, don't panic. Find some shade."],
+"captions":["It's trying not to COOK itself","Every flip = heat","No fan. No escape.","The chip hits the BRAKES","Not broken. Just hot."],"labels":[[],[],["No fan"],["Thermal throttling"],["Find some shade"]]},
+"KO":{"title":"뜨거운 폰은 일부러 느려진다","description":"칩 속 스위치는 깜빡일 때마다 열을 내요. 열이 쌓이면 칩이 스스로 속도를 낮춰 몸을 지켜요.\n이걸 서멀 스로틀링이라고 해요.","tags":["스마트폰","발열","스로틀링","반도체","과학"],
+"lines":["폰이 느려진 건, 스스로 익지 않으려는 거예요.","칩 안에선 스위치 수십억 개가 깜빡이고, 그때마다 열이 조금씩 나요.","폰엔 대부분 선풍기가 없어서, 열이 계속 쌓이죠.","한계가 오면 칩이 급브레이크! 덜 깜빡이면 덜 뜨거우니까요.","그러니 햇볕에서 버벅여도 놀라지 마세요. 그늘이면 돼요."],
+"captions":["안 익으려고 느려진 거예요","깜빡일 때마다 열!","선풍기도 없는데…","칩이 브레이크를 밟았다","고장 아님. 더운 거임."],"labels":[[],[],["선풍기 없음"],["서멀 스로틀링"],["그늘로 가 주세요"]]},
+"HI":{"title":"गर्म फ़ोन जानबूझकर धीमा होता है","description":"चिप के अंदर हर स्विच थोड़ी गर्मी पैदा करता है। गर्मी बढ़ने पर चिप खुद अपनी रफ़्तार घटा लेती है।\nइसे थर्मल थ्रॉटलिंग कहते हैं।","tags":["phone","heating","thermal throttling","chip","semiconductor"],
+"lines":["आपका फ़ोन धीमा है, क्योंकि वो खुद को पकने से बचा रहा है।","चिप के अंदर अरबों नन्हे स्विच चलते हैं, और हर बार थोड़ी गर्मी निकलती है।","ज़्यादातर फ़ोन में पंखा नहीं होता, तो गर्मी जमा होती जाती है।","हद आते ही चिप ब्रेक लगा देती है। कम स्विचिंग, कम गर्मी।","तो धूप में फ़ोन अटके, तो घबराइए मत। बस छाँव में ले जाइए।"],
+"captions":["खुद को पकने से बचा रहा है","हर स्विच = थोड़ी गर्मी","पंखा नहीं। गर्मी जमा।","चिप ने ब्रेक लगाया","ख़राब नहीं। बस गर्म है।"],"labels":[[],[],["पंखा नहीं"],["थर्मल थ्रॉटलिंग"],["छाँव में ले जाइए"]]}}}
