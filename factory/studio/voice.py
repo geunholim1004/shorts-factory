@@ -28,6 +28,8 @@ def make(lines, L, work, tts, duration, log, max_total=23.5):
         o = work / f"f_{L}_{i}.wav"
         _run("-i", c, "-af", f"atempo={tempo:.3f},apad", "-t", f"{beat:.4f}", o)
         durs.append(duration(o)); fixed.append(o)
+    if sum(durs) > 30:
+        log(f"주의: {L} 영상이 {sum(durs):.0f}초로 깁니다")
     lst = work / f"v_{L}.txt"
     lst.write_text("".join(f"file '{p}'\n" for p in fixed))
     out = work / f"voice_{L}.wav"

@@ -18,9 +18,11 @@ def film_all(s, ep, series, work, target, tts, duration, log, langs=("KO", "EN",
     """target(언어) → 저장 경로. tts=None 이면 음성 없는 미리보기."""
     msg = director.taste()["secret_message"] or "HELLO"
     secret = msg[(ep - 11) % len(msg)]
+    # 음성을 먼저 만든다: 브라우저가 열린 동안에는 edge-tts(asyncio)를 쓸 수 없다
+    says = {L: voice.make(s["langs"][L]["lines"], L, work, tts, duration, log) if tts else (None, voice.guess(s["langs"][L]["lines"], L)) for L in langs}
     with render.studio() as page:
         for L in langs:
-            v, durs = voice.make(s["langs"][L]["lines"], L, work, tts, duration, log) if tts else (None, voice.guess(s["langs"][L]["lines"], L))
+            v, durs = says[L]
             show = render.show_of(s, L, durs, ep, secret, series[L])
             music = work / f"music_{L}.wav"
             sound.make(show, FORMATS[s["format"]], music)
