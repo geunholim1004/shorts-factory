@@ -47,6 +47,13 @@
       "topic": "AI 칩 옆에는 왜 HBM 메모리를 쌓을까",
       "pipeline": "auto-20261223",
       "episode": 10
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "휴대폰이 뜨거워지면 왜 느려질까",
+      "pipeline": "auto-20261224",
+      "episode": 11,
+      "format": "disaster"
     }
   ]
 }
