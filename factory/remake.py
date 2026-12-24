@@ -2,7 +2,7 @@
 """
 미결재 영상 다시 만들기 (상신취소 → 재상신)
   python factory/remake.py build [remake/파일.json ...]   영상만 만든다. 어디에도 보내지 않는다. 결과는 out/
-  python factory/remake.py send 폴더                      점검이 끝난 결과물을 그대로 승인함에 올린다
+  python factory/remake.py send 폴더 [pipeline ...]       점검이 끝난 결과물을 그대로 승인함에 올린다 (지정하면 그 회차만)
 회차·날짜·pipeline 은 처음 상신한 값을 그대로 쓴다. 승인함(Apps Script)은 같은 이름의 옛 파일을
 새 파일로 바꾸므로, 다시 올리면 옛 상신이 취소되고 새 상신만 남는다. 승인과 업로드는 하지 않는다.
 """
@@ -63,12 +63,13 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def send(folder):
+def send(folder, only=()):
     if not (make.WEBAPP and make.SECRET):
         raise SystemExit("HUB_WEBAPP_URL / HUB_SECRET 이 없습니다.")
     reviews = sorted(Path(folder).glob("*_review.json"))
-    if not reviews:
-        raise SystemExit(f"{folder}: 보낼 결과물이 없습니다.")
+    reviews = [r for r in reviews if not only or any(f"_{p}_" in r.name for p in only)]
+    if not reviews or len(reviews) < len(only):
+        raise SystemExit(f"{folder}: 보낼 결과물이 없거나 모자랍니다.")
     # 하나라도 빠졌으면 아무것도 보내지 않는다
     packs = []
     for rv in reviews:
@@ -91,7 +92,7 @@ if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if cmd == "build":
         build(args or sorted((ROOT / "remake").glob("0*.json")))
-    elif cmd == "send" and len(args) == 1:
-        send(args[0])
+    elif cmd == "send" and args:
+        send(args[0], args[1:])
     else:
         raise SystemExit(__doc__)

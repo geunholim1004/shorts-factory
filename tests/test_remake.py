@@ -28,6 +28,16 @@ class Remake(unittest.TestCase):
             kinds = [c.args[0]["kind"] for c in post.call_args_list]
             self.assertEqual(kinds, ["file"] * 7 + ["ready"])
 
+    def test_send_only_named_and_refuses_missing(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(make, "post") as post, \
+                mock.patch.object(make, "WEBAPP", "x"), mock.patch.object(make, "SECRET", "y"):
+            self.fill(d)
+            with self.assertRaises(SystemExit):
+                remake.send(d, ["auto-20261220", "auto-20261221"])
+            post.assert_not_called()
+            remake.send(d, ["auto-20261220"])
+            self.assertEqual(post.call_count, 8)
+
     def test_send_nothing_when_incomplete(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(make, "post") as post, \
                 mock.patch.object(make, "WEBAPP", "x"), mock.patch.object(make, "SECRET", "y"):

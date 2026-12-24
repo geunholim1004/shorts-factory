@@ -2,7 +2,7 @@ name: remake
 
 # 미결재 영상 다시 만들기. ① remake/0*.json 이 바뀌면 영상을 만들어 결과물로만 보관한다(전송 없음).
 #    장면 모음 그림과 길이·소리 크기는 remake/check/ 에 올라온다.
-# ② 사람이나 AI가 화면을 점검한 뒤 remake/send.json 에 그 실행 번호를 적으면, 점검한 파일 그대로 승인함에 올린다.
+# ② 사람이나 AI가 화면을 점검한 뒤 remake/send.json 에 그 실행 번호(run_id)와 회차(only)를 적으면, 점검한 파일 그대로 승인함에 올린다.
 on:
   push:
     branches-ignore: [main]      # main에 합칠 때 다시 만들거나 다시 보내지 않는다
@@ -22,6 +22,7 @@ jobs:
     outputs:
       build: ${{ steps.d.outputs.build }}
       run_id: ${{ steps.d.outputs.run_id }}
+      only: ${{ steps.d.outputs.only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +37,7 @@ jobs:
           echo "build=$(echo "$changed" | grep -E '^remake/0[0-9A-Za-z_-]+\.json$' | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
           if echo "$changed" | grep -qx 'remake/send.json'; then
             echo "run_id=$(python3 -c 'import json; print(int(json.load(open("remake/send.json"))["run_id"]))')" >> "$GITHUB_OUTPUT"
+            echo "only=$(python3 -c 'import json, re; print(" ".join(p for p in json.load(open("remake/send.json")).get("only", []) if re.fullmatch(r"auto-[0-9]{8}", p)))')" >> "$GITHUB_OUTPUT"
           fi
 
   build:
@@ -118,4 +120,5 @@ jobs:
         env:
           HUB_WEBAPP_URL: ${{ secrets.HUB_WEBAPP_URL }}
           HUB_SECRET: ${{ secrets.HUB_SECRET }}
-        run: python factory/remake.py send checked
+          ONLY: ${{ needs.plan.outputs.only }}
+        run: python factory/remake.py send checked $ONLY

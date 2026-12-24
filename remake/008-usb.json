@@ -23,8 +23,10 @@
  ],
  "beats": [
   {
-   "stage": "scale",
-   "params": {},
+   "stage": "stack",
+   "params": {
+    "layers": 6
+   },
    "mood": "wow"
   },
   {
@@ -84,8 +86,7 @@
    ],
    "labels": [
     [
-     "USB stick",
-     "Memory cell"
+     "Inside a USB stick"
     ],
     [
      "Electron trap"
@@ -125,8 +126,7 @@
    ],
    "labels": [
     [
-     "USB",
-     "메모리 셀"
+     "USB 속 메모리"
     ],
     [
      "전자 덫"
@@ -166,8 +166,7 @@
    ],
    "labels": [
     [
-     "USB",
-     "मेमोरी सेल"
+     "USB के अंदर"
     ],
     [
      "इलेक्ट्रॉन जाल"
