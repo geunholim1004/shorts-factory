@@ -1,0 +1,191 @@
+{
+ "by": "Claude",
+ "date": "2026-12-22",
+ "pipeline": "auto-20261222",
+ "episode": 9,
+ "topic": "GPU는 CPU와 무엇이 다를까",
+ "format": "kitchen",
+ "analogy": "만능 셰프 몇 명(CPU)과 수많은 보조 요리사(GPU)",
+ "facts": [
+  "CPU는 적은 수의 코어로 순서가 있는 작업을 빠르게 처리한다",
+  "GPU는 많은 코어로 수천 개의 연산을 동시에 처리한다",
+  "화면의 픽셀은 같은 계산을 나란히 할 수 있어 GPU에 잘 맞는다"
+ ],
+ "sources": [
+  {
+   "title": "What's the Difference Between a CPU and a GPU? (NVIDIA)",
+   "url": "https://blogs.nvidia.com/blog/2009/12/16/whats-the-difference-between-a-cpu-and-a-gpu"
+  },
+  {
+   "title": "Graphics processing unit (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "versus",
+   "params": {
+    "a": 0.95,
+    "b": 0.3
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "fetch",
+   "params": {
+    "distance": 0.6,
+    "trips": 3
+   },
+   "mood": "smug"
+  },
+  {
+   "stage": "traffic",
+   "params": {
+    "lanes": 6,
+    "speed0": 0.7,
+    "speed1": 1
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "phone",
+   "params": {
+    "heat": 0
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "Your CPU Is A Genius. It Still Loses To This.",
+   "description": "A CPU has a few powerful cores for step-by-step work. A GPU has many simpler cores that do thousands of small jobs at once.",
+   "tags": [
+    "gpu",
+    "cpu",
+    "computer",
+    "gaming",
+    "semiconductor"
+   ],
+   "lines": [
+    "Your CPU is a genius chef. So why does it lose at drawing pictures?",
+    "A CPU has a few master chefs. Any recipe, one step after another.",
+    "A GPU has a huge crew of junior cooks, all chopping at once.",
+    "And a screen is millions of tiny dots. Same easy recipe for each.",
+    "One tricky dish? Call the chef. A million fries? Call the crew."
+   ],
+   "captions": [
+    "The genius LOSES?!",
+    "CPU: a few master chefs",
+    "GPU: a HUGE crew, all at once",
+    "Millions of dots, same recipe",
+    "A million fries? Call the GPU."
+   ],
+   "labels": [
+    [
+     "GPU",
+     "CPU"
+    ],
+    [
+     "Chef",
+     "Pantry"
+    ],
+    [
+     "GPU crew"
+    ],
+    [],
+    [
+     "Order up!"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "천재 CPU가 GPU한테 지는 순간",
+   "description": "CPU는 강한 코어 몇 개로 순서대로, GPU는 단순한 코어 여러 개로 수천 가지 일을 한꺼번에 해요.",
+   "tags": [
+    "GPU",
+    "CPU",
+    "컴퓨터",
+    "게임",
+    "반도체"
+   ],
+   "lines": [
+    "CPU는 천재 셰프예요. 그런데 그림 그리기는 왜 질까요?",
+    "CPU 주방엔 일류 셰프 몇 명. 뭐든 순서대로 척척 해내죠.",
+    "GPU 주방엔 보조 요리사가 우르르! 전부 동시에 썰어요.",
+    "화면은 점 수백만 개. 점마다 똑같이 쉬운 요리거든요.",
+    "어려운 코스는 셰프, 감자튀김 백만 개는 GPU!"
+   ],
+   "captions": [
+    "천재가 진다고?",
+    "CPU = 일류 셰프 몇 명",
+    "GPU = 보조 군단 동시에",
+    "점 수백만 개, 같은 요리",
+    "튀김 백만 개는 GPU!"
+   ],
+   "labels": [
+    [
+     "GPU",
+     "CPU"
+    ],
+    [
+     "셰프",
+     "재료 창고"
+    ],
+    [
+     "GPU 군단"
+    ],
+    [],
+    [
+     "주문하신 그림요"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "CPU जीनियस है, फिर भी GPU से हारता है",
+   "description": "CPU के थोड़े ताक़तवर कोर काम एक-एक करके करते हैं। GPU के ढेर सारे आसान कोर हज़ारों काम एक साथ करते हैं।",
+   "tags": [
+    "gpu",
+    "cpu",
+    "computer",
+    "gaming",
+    "semiconductor"
+   ],
+   "lines": [
+    "CPU एक जीनियस शेफ़ है। फिर तस्वीर बनाने में क्यों हारता है?",
+    "CPU की रसोई में गिने-चुने उस्ताद हैं। हर डिश, एक-एक क़दम।",
+    "GPU में मददगारों की पूरी फ़ौज है, सब एक साथ काटते हैं।",
+    "और स्क्रीन यानी लाखों बिंदु, सबकी एक जैसी आसान रेसिपी।",
+    "मुश्किल डिश? शेफ़ बुलाओ। लाख समोसे? GPU बुलाओ!"
+   ],
+   "captions": [
+    "जीनियस हार गया?!",
+    "CPU: गिने-चुने उस्ताद",
+    "GPU: पूरी फ़ौज, एक साथ",
+    "लाखों बिंदु, एक ही रेसिपी",
+    "लाख समोसे? GPU बुलाओ!"
+   ],
+   "labels": [
+    [
+     "GPU",
+     "CPU"
+    ],
+    [
+     "शेफ़",
+     "भंडार"
+    ],
+    [
+     "GPU की फ़ौज"
+    ],
+    [],
+    [
+     "ऑर्डर तैयार!"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "by": "Claude",
+ "date": "2026-12-21",
+ "pipeline": "auto-20261221",
+ "episode": 8,
+ "topic": "USB 메모리는 전원 없이 어떻게 기억할까",
+ "format": "magic",
+ "analogy": "전자를 가두는 마술 상자",
+ "facts": [
+  "플래시 메모리는 절연막으로 둘러싸인 곳에 전자를 가둬 정보를 저장하므로 전원이 없어도 남는다",
+  "갇힌 전하는 시간이 지나며 조금씩 새고, 온도가 높을수록 더 빨리 샌다"
+ ],
+ "sources": [
+  {
+   "title": "Flash memory (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Flash_memory"
+  },
+  {
+   "title": "NAND Flash Data Retention (KIOXIA)",
+   "url": "https://americas.kioxia.com/content/dam/kioxia/en-us/business/memory/mlc-nand/asset/KIOXIA_NAND_Flash_Data_Retention_Technical_Brief.pdf"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "scale",
+   "params": {},
+   "mood": "wow"
+  },
+  {
+   "stage": "gate",
+   "params": {
+    "cycles": 1
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "switches",
+   "params": {
+    "speed0": 0.7,
+    "speed1": 0,
+    "heat": 0
+   },
+   "mood": "sleep"
+  },
+  {
+   "stage": "heat",
+   "params": {
+    "from": 0.1,
+    "to": 0.9
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "How A USB Stick Remembers With No Power",
+   "description": "A USB stick traps electrons behind an insulating wall, so your files stay after you unplug it. But the trap leaks very slowly.",
+   "tags": [
+    "usb",
+    "flash memory",
+    "data",
+    "backup",
+    "semiconductor"
+   ],
+   "lines": [
+    "Pull out a USB stick. Zero power. So who's holding your photos?",
+    "Here's the trick. Saving pushes electrons into a tiny trap.",
+    "Then insulating walls lock them in, even with the power off.",
+    "But the trap leaks. Slowly, over years. And faster in heat.",
+    "So keep a second copy, before your photos do a vanishing act."
+   ],
+   "captions": [
+    "No power. Still remembers?!",
+    "Trick: TRAP the electrons",
+    "Power off. Still locked in.",
+    "But the trap LEAKS",
+    "Keep a second copy"
+   ],
+   "labels": [
+    [
+     "USB stick",
+     "Memory cell"
+    ],
+    [
+     "Electron trap"
+    ],
+    [],
+    [
+     "Heat = faster leak"
+    ],
+    [
+     "Back it up"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "USB는 전기도 없이 어떻게 기억할까",
+   "description": "USB는 전자를 절연 벽 안에 가둬서 기억해요. 그래서 뽑아도 남아 있죠. 다만 아주 천천히 새어 나가요.",
+   "tags": [
+    "USB",
+    "플래시메모리",
+    "백업",
+    "반도체",
+    "과학"
+   ],
+   "lines": [
+    "USB를 뽑으면 전기는 0. 그럼 사진은 누가 붙잡고 있을까요?",
+    "비밀은 덫이에요. 저장할 때 전자를 작은 방에 밀어 넣죠.",
+    "절연 벽이 꽉 막고 있어서, 전기가 꺼져도 못 나가요.",
+    "그런데 이 덫, 몇 년에 걸쳐 조금씩 새요. 더우면 더 빨리요.",
+    "그러니 사진이 사라지는 마술 전에, 하나 더 복사해 두세요."
+   ],
+   "captions": [
+    "전기 0인데 기억한다?!",
+    "트릭: 전자를 가둔다",
+    "꺼져도 못 나간다",
+    "그런데… 조금씩 샌다",
+    "복사본 하나 더!"
+   ],
+   "labels": [
+    [
+     "USB",
+     "메모리 셀"
+    ],
+    [
+     "전자 덫"
+    ],
+    [],
+    [
+     "더우면 더 빨리"
+    ],
+    [
+     "백업 필수"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "USB बिना बिजली के कैसे याद रखती है?",
+   "description": "USB इलेक्ट्रॉनों को इंसुलेटिंग दीवार के पीछे क़ैद कर लेती है, इसलिए निकालने पर भी डेटा रहता है। पर ये धीरे-धीरे लीक भी होते हैं।",
+   "tags": [
+    "usb",
+    "pen drive",
+    "flash memory",
+    "backup",
+    "semiconductor"
+   ],
+   "lines": [
+    "USB निकाल लो, बिजली ज़ीरो। फिर आपकी फ़ोटो किसने पकड़ रखी है?",
+    "राज़ ये है: सेव करते ही इलेक्ट्रॉन एक नन्हे जाल में फँस जाते हैं।",
+    "इंसुलेटिंग दीवारें उन्हें रोके रखती हैं, बिजली बंद हो तब भी।",
+    "पर सालों में ये जाल धीरे-धीरे लीक होता है। गर्मी में और तेज़।",
+    "तो फ़ोटो ग़ायब होने से पहले, एक और कॉपी रख लीजिए।"
+   ],
+   "captions": [
+    "बिजली ज़ीरो, फिर भी याद!",
+    "राज़: इलेक्ट्रॉन क़ैद!",
+    "बिजली बंद, फिर भी क़ैद",
+    "पर जाल लीक होता है",
+    "एक और कॉपी रखिए"
+   ],
+   "labels": [
+    [
+     "USB",
+     "मेमोरी सेल"
+    ],
+    [
+     "इलेक्ट्रॉन जाल"
+    ],
+    [],
+    [
+     "गर्मी = तेज़ लीक"
+    ],
+    [
+     "बैकअप ज़रूरी"
+    ]
+   ]
+  }
+ }
+}
