@@ -1,10 +1,12 @@
 name: remake
 
 # 미결재 영상 다시 만들기. ① remake/0*.json 이 바뀌면 영상을 만들어 결과물로만 보관한다(전송 없음).
+#    장면 모음 그림과 길이·소리 크기는 remake/check/ 에 올라온다.
 # ② 사람이나 AI가 화면을 점검한 뒤 remake/send.json 에 그 실행 번호를 적으면, 점검한 파일 그대로 승인함에 올린다.
 on:
   push:
-    paths: ["remake/**"]
+    branches-ignore: [main]      # main에 합칠 때 다시 만들거나 다시 보내지 않는다
+    paths: ["remake/*.json"]
 
 permissions:
   contents: read
@@ -31,16 +33,19 @@ jobs:
           git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=$(git merge-base origin/main HEAD)
           changed=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD -- remake)
           echo "$changed"
-          echo "build=$(echo "$changed" | grep -E '^remake/0[0-9A-Za-z_-]+\.json$' | tr '\n' ' ' || true)" >> "$GITHUB_OUTPUT"
+          echo "build=$(echo "$changed" | grep -E '^remake/0[0-9A-Za-z_-]+\.json$' | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
           if echo "$changed" | grep -qx 'remake/send.json'; then
             echo "run_id=$(python3 -c 'import json; print(int(json.load(open("remake/send.json"))["run_id"]))')" >> "$GITHUB_OUTPUT"
           fi
 
   build:
     needs: plan
-    if: needs.plan.outputs.build != ''
+    if: needs.plan.outputs.build != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        file: ${{ fromJSON(needs.plan.outputs.build) }}
     steps:
       - uses: actions/checkout@v4
       - name: 도구 설치
@@ -59,13 +64,37 @@ jobs:
       - name: 영상 만들기 (전송 없음)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FILES: ${{ needs.plan.outputs.build }}
-        run: python factory/remake.py build $FILES
+          FILE: ${{ matrix.file }}
+        run: python factory/remake.py build "$FILE"
       - uses: actions/upload-artifact@v4
         with:
-          name: remake
+          name: remake-${{ strategy.job-index }}
           path: out/
           retention-days: 14
+
+  check:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: remake-*
+          merge-multiple: true
+          path: checked
+      - run: python3 factory/contact.py checked remake/check
+      - name: 점검 그림 올리기
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add remake/check
+          git diff --cached --quiet || git commit -m "수정본 점검 그림 (실행 ${{ github.run_id }})"
+          git push
 
   send:
     needs: plan
@@ -80,7 +109,8 @@ jobs:
       - run: pip install -q requests pillow numpy
       - uses: actions/download-artifact@v4
         with:
-          name: remake
+          pattern: remake-*
+          merge-multiple: true
           path: checked
           run-id: ${{ needs.plan.outputs.run_id }}
           github-token: ${{ github.token }}

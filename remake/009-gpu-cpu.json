@@ -1,5 +1,6 @@
 {
  "by": "Claude",
+ "round": 2,
  "date": "2026-12-22",
  "pipeline": "auto-20261222",
  "episode": 9,
@@ -15,10 +16,6 @@
   {
    "title": "What's the Difference Between a CPU and a GPU? (NVIDIA)",
    "url": "https://blogs.nvidia.com/blog/2009/12/16/whats-the-difference-between-a-cpu-and-a-gpu"
-  },
-  {
-   "title": "Graphics processing unit (Wikipedia)",
-   "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit"
   }
  ],
  "beats": [
