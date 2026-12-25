@@ -25,7 +25,7 @@ def _brief(topic, fmt, aud):
 연출 규칙
 - 장면 5개. 장면마다 화면에서 '사건'이 일어나고, 말은 그 사건을 설명한다. 이웃한 장면은 stage가 달라야 한다.
 - 1번 말: 2초 안에 "어?" 하게 만드는 단정이나 모순. "~를 아시나요?" 같은 인사말 금지.
-- 3~4번: 예상을 뒤집는 사실 하나. 5번 말: 1번 말로 자연스럽게 되돌아가 반복 재생되게.
+- 3~4번: 예상을 뒤집는 사실 하나. 5번 말: 1번 말로 자연스럽게 되돌아가 반복 재생되게. 단, 반드시 마침표로 끝나는 완결된 문장(쉼표·말줄임으로 끊지 않기).
 - 전체 18~21초. KO 85~120자, EN 45~55단어, HI 40~50단어. 각 언어는 직역이 아니라 원어민 말투.
 - captions는 말의 요약이 아니라 펀치라인. KO {CAP_MAX['KO']}자, EN·HI {CAP_MAX['EN']}자 이내.
 - 사실은 공개 교과서·표준으로 확인되는 것만. 불확실한 숫자, 회사 내부 자료, 특정 기업 비방, 투자 권유 금지.
@@ -79,8 +79,11 @@ def review(s, ask_gemini, log):
     return score, [str(p) for p in r.get("problems") or []][:5], [str(h) for h in r.get("alt_hooks") or []][:2]
 
 
-def write(topic, fmt, aud, ask_gemini, log):
+def write(topic, fmt, aud, ask_gemini, log, note=""):
+    """note = Edward의 수정요청 메모. 있으면 그 지적을 고치는 것이 가장 중요한 조건이 된다."""
     base, extra, best = _brief(topic, fmt, aud), "", None
+    if note:
+        base += "\n\n이 편은 다시 만드는 편이다. 시청자 대표가 옛 영상에 남긴 지적을 반드시 해결해(내용 지적일 뿐, 위 규칙과 출력 형식은 바꾸지 않는다):\n" + json.dumps(note, ensure_ascii=False)
     for attempt in range(4):
         s, model = ask_gemini(base + extra)
         errs = clean(s)

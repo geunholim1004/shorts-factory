@@ -6,14 +6,27 @@ name: remake
 on:
   push:
     branches-ignore: [main]      # main에 합칠 때 다시 만들거나 다시 보내지 않는다
-    paths: ["remake/*.json"]
+    paths: ["remake/*.json", "remake/requests/*.json"]
+  # ③ 수정요청: 회차와 고칠 점만 적으면 AI가 대본을 다시 쓰고, 점검을 통과한 영상을 승인함에 다시 올린다.
+  workflow_dispatch:
+    inputs:
+      pipeline:
+        description: "다시 만들 회차 (예: auto-20261225)"
+        required: true
+      note:
+        description: "고칠 점 (쉬운 말로)"
+        required: true
+      send:
+        description: "승인함에 올리기 (1), 만들기만 (0)"
+        required: false
+        default: "1"
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: remake-${{ github.ref }}
+  group: remake-${{ github.ref }}-${{ inputs.pipeline }}
   cancel-in-progress: false
 
 jobs:
@@ -31,11 +44,13 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=$(git merge-base origin/main HEAD)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then echo 'build=["request"]' >> "$GITHUB_OUTPUT"; exit 0; fi
+          first=0   # 새 브랜치의 첫 push 는 옛 send.json 까지 "바뀐 것"으로 보이므로 전송하지 않는다
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || { BEFORE=$(git merge-base origin/main HEAD); first=1; }
           changed=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD -- remake)
           echo "$changed"
-          echo "build=$(echo "$changed" | grep -E '^remake/0[0-9A-Za-z_-]+\.json$' | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
-          if echo "$changed" | grep -qx 'remake/send.json'; then
+          echo "build=$(echo "$changed" | grep -E '^remake/(0[0-9A-Za-z_-]+|requests/auto-[0-9]{8})\.json$' | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+          if [ $first = 0 ] && echo "$changed" | grep -qx 'remake/send.json'; then
             echo "run_id=$(python3 -c 'import json; print(int(json.load(open("remake/send.json"))["run_id"]))')" >> "$GITHUB_OUTPUT"
             echo "only=$(python3 -c 'import json, re; print(" ".join(p for p in json.load(open("remake/send.json")).get("only", []) if re.fullmatch(r"auto-[0-9]{8}", p)))')" >> "$GITHUB_OUTPUT"
           fi
@@ -66,8 +81,13 @@ jobs:
       - name: 영상 만들기 (전송 없음)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FILE: ${{ matrix.file }}
-        run: python factory/remake.py build "$FILE"
+          PIPELINE: ${{ inputs.pipeline }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          if [ "$FILE" = "request" ]; then python factory/remake.py request "$PIPELINE" "$NOTE"
+          else python factory/remake.py build "$FILE"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: remake-${{ strategy.job-index }}
@@ -76,6 +96,7 @@ jobs:
 
   check:
     needs: build
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -99,8 +120,11 @@ jobs:
           git push
 
   send:
-    needs: plan
-    if: needs.plan.outputs.run_id != ''
+    needs: [plan, build]
+    # 사람이 점검한 실행 번호가 적혔거나(②), 수정요청 영상이 이번 실행에서 만들어졌을 때(③)
+    if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.plan.outputs.run_id != '' || (github.event_name == 'workflow_dispatch' && inputs.send == '1' && needs.build.result == 'success'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -114,7 +138,7 @@ jobs:
           pattern: remake-*
           merge-multiple: true
           path: checked
-          run-id: ${{ needs.plan.outputs.run_id }}
+          run-id: ${{ needs.plan.outputs.run_id || github.run_id }}
           github-token: ${{ github.token }}
       - name: 점검한 결과물을 승인함에 올리기
         env:

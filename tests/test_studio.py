@@ -25,6 +25,12 @@ class T(unittest.TestCase):
         for junk in (None, [], {}, {"beats": [1, 2, 3, 4]}, {"beats": [{}] * 5, "langs": {"KO": 3}}):
             self.assertTrue(schema.clean(junk))
 
+    def test_cut_ending_is_refused(self):
+        for end, ok in (("들 수밖에 없는 생각,", False), ("그래서", False), ("그늘이면 돼요.", True), ("छाँव में ले जाइए।", True), ("정말?”", True)):
+            s = copy.deepcopy(SAMPLE)
+            s["langs"]["KO"]["lines"][-1] = "그러니 햇볕에서 버벅여도 놀라지 마세요. " + end
+            self.assertEqual(not any("끝나지 않음" in e for e in schema.clean(s)), ok, end)
+
     def test_format_not_repeated(self):
         for seed in range(50):
             self.assertNotIn(director.pick_format(["race", "magic", "kitchen"], seed), ["race", "magic", "kitchen"])

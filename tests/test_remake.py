@@ -12,6 +12,28 @@ class Remake(unittest.TestCase):
             with self.subTest(p.name):
                 remake.load(p)
 
+    def test_request_rewrites_with_note_and_keeps_identity(self):
+        sample = json.loads((ROOT / "tests/sample.json").read_text(encoding="utf-8"))
+        old = json.loads(make.HIST_PATH.read_text(encoding="utf-8"))["done"][0]
+        seen = []
+
+        def ask(prompt):
+            seen.append(prompt)
+            if "편집장이자" in prompt:
+                return dict(hook=9, clarity=9, accuracy=9, fun=9, problems=[], alt_hooks=[]), "m"
+            return {**json.loads(json.dumps(sample)), "pipeline": "auto-19990101", "episode": 99, "topic": "딴 주제"}, "m"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(make, "gemini_json", ask), mock.patch.dict("os.environ", {"OPENAI_API_KEY": ""}):
+            f = Path(d) / "r.json"
+            f.write_text(json.dumps({"pipeline": old["pipeline"], "note": "화면이 안 움직여요"}), encoding="utf-8")
+            s = remake.load(f)
+        self.assertIn("화면이 안 움직여요", seen[0])
+        self.assertEqual([s[k] for k in ("pipeline", "episode", "date", "topic")], [old[k] for k in ("pipeline", "episode", "date", "topic")])
+
+    def test_request_refuses_unknown_or_empty(self):
+        for req in ({"pipeline": "auto-19990101", "note": "x"}, {"pipeline": "auto-20261216", "note": " "}):
+            with self.assertRaises(SystemExit):
+                remake.compose(req)
+
     def fill(self, d, skip=()):
         base = "2026-12-20_auto-20261220"
         for L in make.LANGS:

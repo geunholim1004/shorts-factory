@@ -2,6 +2,7 @@
 """
 미결재 영상 다시 만들기 (상신취소 → 재상신)
   python factory/remake.py build [remake/파일.json ...]   영상만 만든다. 어디에도 보내지 않는다. 결과는 out/
+  python factory/remake.py request auto-날짜 "메모"       수정요청 메모만으로 AI가 대본을 다시 쓰고 영상까지 만든다 (전송 없음)
   python factory/remake.py send 폴더 [pipeline ...]       점검이 끝난 결과물을 그대로 승인함에 올린다 (지정하면 그 회차만)
 회차·날짜·pipeline 은 처음 상신한 값을 그대로 쓴다. 승인함(Apps Script)은 같은 이름의 옛 파일을
 새 파일로 바꾸므로, 다시 올리면 옛 상신이 취소되고 새 상신만 남는다. 승인과 업로드는 하지 않는다.
@@ -10,13 +11,28 @@ import base64, json, re, sys, tempfile
 from pathlib import Path
 
 import make
-from studio import film_all, schema
+from studio import director, film_all, schema
 
 ROOT = make.ROOT
 
 
+def compose(req):
+    """수정요청 {"pipeline", "note"} → 새 스토리보드. 회차·날짜·주제는 제작 기록에서 찾는다."""
+    note = str(req.get("note") or "").strip()[:1000]
+    hist = json.loads(make.HIST_PATH.read_text(encoding="utf-8"))["done"]
+    old = next((h for h in hist if h["pipeline"] == req.get("pipeline")), None)
+    if not old or not note:
+        raise SystemExit(f"수정요청 오류: 제작 기록에 없는 회차이거나 메모가 비어 있음 ({req.get('pipeline')})")
+    others = [h.get("format", "") for h in hist if h is not old] + [old.get("format", "")]
+    s = director.write(old["topic"], director.pick_format(others, old["episode"]), make.SERIES["audience"], make.gemini_json, make.log, note)
+    # 바뀌면 안 되는 값은 AI가 쓴 것 대신 기록의 값을 쓴다
+    return {**s, "by": f"자동 수정 · {s.get('model')}", "topic": old["topic"], "date": old["date"], "pipeline": old["pipeline"], "episode": old["episode"]}
+
+
 def load(path):
     s = json.loads(Path(path).read_text(encoding="utf-8"))
+    if "note" in s and "beats" not in s:
+        s = compose(s)
     errs = schema.clean(s)
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(s.get("date"))):
         errs.append("date 는 YYYY-MM-DD")
@@ -34,8 +50,8 @@ def build(paths):
         make.discover_models()       # 기본 음성이 막혔을 때만 쓰는 예비 음성
     make.OUT.mkdir(exist_ok=True)
     for path in paths:
-        s = load(path)
         make.notes.clear()
+        s = load(path)
         make.log(f"수정본: {s['topic']} ({s['episode']}편, {s['pipeline']})")
         base = f"{s['date']}_{s['pipeline']}"
         target = lambda L: make.OUT / f"{base}_{L}.mp4"  # noqa: E731,B023
@@ -92,6 +108,12 @@ if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if cmd == "build":
         build(args or sorted((ROOT / "remake").glob("0*.json")))
+    elif cmd == "request" and len(args) == 2:
+        if not re.fullmatch(r"auto-\d{8}", args[0]):
+            raise SystemExit("회차 이름은 auto-20261225 형식")
+        p = Path(tempfile.mkdtemp()) / "request.json"
+        write(p, {"pipeline": args[0], "note": args[1]})
+        build([p])
     elif cmd == "send" and args:
         send(args[0], args[1:])
     else:
