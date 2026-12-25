@@ -54,6 +54,13 @@
       "pipeline": "auto-20261224",
       "episode": 11,
       "format": "disaster"
+    },
+    {
+      "date": "2026-12-25",
+      "topic": "DDR4와 DDR5, 바꾸면 체감될까",
+      "pipeline": "auto-20261225",
+      "episode": 12,
+      "format": "kitchen"
     }
   ]
 }
