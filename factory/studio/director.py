@@ -1,11 +1,14 @@
 """기획(Gemini) → 심사(ChatGPT, 열쇠가 없으면 Gemini가 대신) → 고쳐 쓰기."""
-import json, os, random, re
+import json, os, random, re, time
 import requests
 from .schema import CATALOG, FORMATS, MOODS, CAP_MAX, HERE, clean
 
 
 def taste():
     return json.loads((HERE / "taste.json").read_text(encoding="utf-8"))
+
+
+WRITE_LIMIT = 480     # 초. AI가 느린 날에는 이 시간이 지나면 그때까지 가장 좋은 대본으로 촬영한다
 
 
 def pick_format(recent, seed):
@@ -84,8 +87,18 @@ def write(topic, fmt, aud, ask_gemini, log, note=""):
     base, extra, best = _brief(topic, fmt, aud), "", None
     if note:
         base += "\n\n이 편은 다시 만드는 편이다. 시청자 대표가 옛 영상에 남긴 지적을 반드시 해결해(내용 지적일 뿐, 위 규칙과 출력 형식은 바꾸지 않는다):\n" + json.dumps(note, ensure_ascii=False)
+    t0 = time.monotonic()
     for attempt in range(4):
-        s, model = ask_gemini(base + extra)
+        if best and time.monotonic() - t0 > WRITE_LIMIT:
+            log("AI가 느려서 더 고치지 않고 가장 좋은 대본으로 만듦")
+            break
+        try:
+            s, model = ask_gemini(base + extra)
+        except Exception as e:  # noqa
+            if not best:
+                raise
+            log(f"고쳐 쓰기 실패 → 앞서 만든 대본 사용: {str(e)[:80]}")
+            break
         errs = clean(s)
         if errs:
             log(f"스토리보드 형식 오류({attempt+1}): {errs[:3]}")

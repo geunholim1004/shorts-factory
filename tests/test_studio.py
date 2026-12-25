@@ -1,5 +1,6 @@
 import copy, json, re, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "factory"))
 from studio import director, inbox, schema, sound, voice, render  # noqa: E402
@@ -51,6 +52,21 @@ class T(unittest.TestCase):
             return copy.deepcopy(SAMPLE), "m"
         import os; os.environ.pop("OPENAI_API_KEY", None)
         self.assertEqual(director.write("t", "race", "a", ask, lambda m: None)["score"]["hook"], 9)
+
+    def test_slow_or_failing_ai_still_uses_best(self):
+        for slow in (True, False):
+            asked = []
+
+            def ask(prompt):
+                if "편집장이자" in prompt:
+                    return dict(hook=5, clarity=7, accuracy=8, fun=5, problems=["약함"], alt_hooks=[]), "m"
+                asked.append(1)
+                if len(asked) > 1:
+                    raise RuntimeError("혼잡")
+                return copy.deepcopy(SAMPLE), "m"
+            with mock.patch.dict("os.environ", {"OPENAI_API_KEY": ""}), mock.patch.object(director, "WRITE_LIMIT", -1 if slow else 480):
+                self.assertEqual(director.write("t", "race", "a", ask, lambda m: None)["score"]["hook"], 5)
+            self.assertEqual(len(asked), 1 if slow else 2)
 
     def test_timing_matches(self):
         sh = render.show_of(SAMPLE, "EN", voice.guess(SAMPLE["langs"]["EN"]["lines"], "EN"), 1, "H", "S")

@@ -59,7 +59,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.build != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false      # 한 편이 실패해도 나머지는 끝까지 만든다
       matrix:
@@ -97,7 +97,7 @@ jobs:
 
   check:
     needs: build
-    if: github.event_name == 'push'
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.build.result != 'skipped' }}   # 일부가 실패해도 된 것은 점검
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
