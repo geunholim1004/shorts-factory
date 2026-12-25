@@ -1,55 +1,9 @@
-2026-12-14_auto-20261214 KO 21.7s 평균음량 -14.9dB 6409KB
-2026-12-14_auto-20261214 EN 19.7s 평균음량 -15.9dB 6057KB
-2026-12-14_auto-20261214 HI 23.5s 평균음량 -15.4dB 6827KB
-  수정본: DRAM은 왜 계속 새로고침해야 하나 (리프레시) (2편, auto-20261214)
-  HI 말 속도 x1.08
-  오늘의 비밀 글자: N (마지막 장면 불빛 8개 = 01001110)
-  KO: {'duration': 21.67, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6563025} OK
-  EN: {'duration': 19.74, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6202414} OK
-  HI: {'duration': 23.5, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6991174} OK
-2026-12-16_auto-20261216 KO 21.8s 평균음량 -15.0dB 6775KB
-2026-12-16_auto-20261216 EN 19.3s 평균음량 -16.0dB 6152KB
-2026-12-16_auto-20261216 HI 23.1s 평균음량 -15.5dB 6929KB
-  수정본: RAM이 부족하면 왜 컴퓨터가 느려질까 (3편, auto-20261216)
-  오늘의 비밀 글자: Y (마지막 장면 불빛 8개 = 01011001)
-  KO: {'duration': 21.75, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6938220} OK
-  EN: {'duration': 19.29, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6299858} OK
-  HI: {'duration': 23.05, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 7096170} OK
-2026-12-17_auto-20261217 KO 22.3s 평균음량 -15.0dB 6190KB
-2026-12-17_auto-20261217 EN 20.2s 평균음량 -15.8dB 5734KB
-2026-12-17_auto-20261217 HI 23.5s 평균음량 -15.3dB 6500KB
-  수정본: 시동을 끄면 차는 어디에 정보를 기억할까 (4편, auto-20261217)
-  오늘의 비밀 글자:   (마지막 장면 불빛 8개 = 00100000)
-  KO: {'duration': 22.3, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6338806} OK
-  EN: {'duration': 20.19, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5872607} OK
-  HI: {'duration': 23.5, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6656911} OK
-2026-12-18_auto-20261218 KO 20.2s 평균음량 -14.9dB 5431KB
-2026-12-18_auto-20261218 EN 19.3s 평균음량 -16.3dB 5201KB
-2026-12-18_auto-20261218 HI 23.5s 평균음량 -15.1dB 6034KB
+2026-12-18_auto-20261218 KO 20.2s 평균음량 -14.9dB 5725KB
+2026-12-18_auto-20261218 EN 19.3s 평균음량 -16.2dB 5527KB
+2026-12-18_auto-20261218 HI 23.5s 평균음량 -15.1dB 6415KB
   수정본: 노트북 RAM, 왜 어떤 모델은 추가할 수 없을까 (5편, auto-20261218)
   HI 말 속도 x1.03
   오늘의 비밀 글자: W (마지막 장면 불빛 8개 = 01010111)
-  KO: {'duration': 20.16, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5561532} OK
-  EN: {'duration': 19.29, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5326148} OK
-  HI: {'duration': 23.5, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6179560} OK
-2026-12-19_auto-20261219 KO 19.4s 평균음량 -14.7dB 5795KB
-2026-12-19_auto-20261219 EN 21.3s 평균음량 -16.0dB 6616KB
-2026-12-19_auto-20261219 HI 23.5s 평균음량 -15.8dB 7007KB
-  수정본: 휴대폰 저장공간과 RAM은 무엇이 다를까 (6편, auto-20261219)
-  HI 말 속도 x1.03
-  오늘의 비밀 글자: O (마지막 장면 불빛 8개 = 01001111)
-  KO: {'duration': 19.45, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5934642} OK
-  EN: {'duration': 21.34, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6774893} OK
-  HI: {'duration': 23.5, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 7175541} OK
-2026-12-25_auto-20261225 KO 14.8s 평균음량 -14.8dB 4942KB
-2026-12-25_auto-20261225 EN 17.7s 평균음량 -15.6dB 5834KB
-2026-12-25_auto-20261225 HI 20.6s 평균음량 -15.1dB 6601KB
-  심사 Gemini(gemini-3.8-flash): 훅 6 · 이해 7 · 정확 8 · 재미 6
-  심사 Gemini(gemini-3.6-flash): 훅 8 · 이해 7 · 정확 9 · 재미 7
-  심사 Gemini(gemini-3.6-flash): 훅 7 · 이해 8 · 정확 9 · 재미 7
-  다른 훅 후보: You just wasted $200 upgrading your PC to DDR5. / Why does your brand-new DDR5 RAM still feel as slow as DDR4?
-  수정본: DDR4와 DDR5, 바꾸면 체감될까 (12편, auto-20261225)
-  오늘의 비밀 글자: E (마지막 장면 불빛 8개 = 01000101)
-  KO: {'duration': 14.77, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5060897} OK
-  EN: {'duration': 17.69, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5974523} OK
-  HI: {'duration': 20.63, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6759811} OK
+  KO: {'duration': 20.16, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5862922} OK
+  EN: {'duration': 19.29, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 5660073} OK
+  HI: {'duration': 23.5, 'w': 1080, 'h': 1920, 'audio': True, 'bytes': 6569656} OK
