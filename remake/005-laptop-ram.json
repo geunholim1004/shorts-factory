@@ -23,26 +23,30 @@
  ],
  "beats": [
   {
-   "stage": "puzzle",
-   "params": {},
+   "stage": "phone",
+   "params": {
+    "heat": 0
+   },
    "mood": "scared"
-  },
-  {
-   "stage": "scale",
-   "params": {},
-   "mood": "wow"
   },
   {
    "stage": "stack",
    "params": {
-    "layers": 4
+    "layers": 8
    },
+   "mood": "wow"
+  },
+  {
+   "stage": "puzzle",
+   "params": {},
    "mood": "happy"
   },
   {
-   "stage": "phone",
+   "stage": "traffic",
    "params": {
-    "heat": 0
+    "lanes": 2,
+    "speed0": 0.8,
+    "speed1": 0
    },
    "mood": "angry"
   },
@@ -78,11 +82,8 @@
     "CHECK first"
    ],
    "labels": [
+    [],
     [
-     "Stuck here"
-    ],
-    [
-     "Laptop",
      "Slot"
     ],
     [
@@ -121,11 +122,8 @@
     "사기 전에 확인!"
    ],
    "labels": [
+    [],
     [
-     "붙박이 신세"
-    ],
-    [
-     "노트북",
      "슬롯"
     ],
     [
@@ -164,11 +162,8 @@
     "खरीदने से पहले देखें"
    ],
    "labels": [
+    [],
     [
-     "हमेशा यहीं"
-    ],
-    [
-     "लैपटॉप",
      "स्लॉट"
     ],
     [
