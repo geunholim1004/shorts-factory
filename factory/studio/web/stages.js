@@ -30,6 +30,14 @@ const STAGES={
     C.beginPath();C.moveTo(-92,-86);C.lineTo(92,-86);C.lineTo(70,92);C.lineTo(-70,92);C.closePath();C.lineWidth=10;C.strokeStyle=INK;C.stroke();label(one&&lv>.45?'1':'0',0,8,84);
     if(one&&P.leak>.1){const q=(t*1.6+rnd(i))%1;C.globalAlpha=1-q;C.beginPath();C.ellipse(78,70+q*80,9,14,0,0,TAU);ink('#35b8ff',5);C.globalAlpha=1}},back(p*5-i*.08))}
   bitty(CX+sin(t*2.4)*330,CY+410,.92,{mood:a.mood,t,run:1,flip:cos(t*2.4)<0,hat:a.hat})},
+ refresh(a){const {p,t,P,pal}=a,R=4,N=3,sw=max(1,Math.round(P.sweeps)),y0=CY-430,h=205,q=p*sw,pos=q%1,yb=y0-110+pos*(R*h+20);
+  for(let r=0;r<R;r++)for(let c=0;c<N;c++){const x=CX+(c-1)*290,y=y0+r*h,at0=(r*h+110)/(R*h+20),age=pos>=at0?pos-at0:pos+1-at0,lv=clamp(1-age*(.5+.2*P.heat)),on=back(p*6-(r+c)*.08);
+   at(x,y,()=>{const cup=()=>{C.beginPath();C.moveTo(-88,-76);C.lineTo(88,-76);C.lineTo(66,76);C.lineTo(-66,76);C.closePath()};C.save();cup();ink('#ffffffcc',0);C.clip();
+    C.fillStyle=mix('#35b8ff','#ff7a2f',P.heat);const yy=76-146*lv;C.beginPath();C.moveTo(-100,90);for(let k=-100;k<=100;k+=20)C.lineTo(k,yy+sin(t*6+k*.05+r+c)*5);C.lineTo(100,90);C.fill();C.restore();
+    cup();C.lineWidth=10;C.strokeStyle=INK;C.stroke();label('1',0,6,78)},on)}
+  glow(CX,yb,420,pal.a,.55);box(50,yb-13,980,26,13,pal.a,7);bitty(1000,yb-34,.5,{mood:a.mood,t,hat:a.hat,flip:1});
+  if(P.heat>.4)for(let i=0;i<6;i++)flame(130+i*165,y0+R*h+40,.55+.25*abs(sin(t*3+i)),t+i);
+  if(a.L[0])label(a.L[0],CX,CY+505,72,{pill:'#fff',max:860})},
  stack(a){const {p,t,P,pal}=a,n=clamp(Math.round(P.layers),2,12),hh=min(95,640/n),bw=300;
   for(let i=0;i<n;i++){const q=back(seg(p,.05+i*.55/n,.22+i*.55/n)),y=CY+330-i*hh-(1-q)*900;if(q<=0)continue;at(CX-70,y,()=>{const d=105,th=hh*.62;
     C.beginPath();C.moveTo(-bw,0);C.lineTo(0,d);C.lineTo(0,d+th);C.lineTo(-bw,th);C.closePath();ink(mix([pal.a,'#57d0ff','#ff8fb0'][i%3],INK,.32));C.beginPath();C.moveTo(bw,0);C.lineTo(0,d);C.lineTo(0,d+th);C.lineTo(bw,th);C.closePath();ink(mix([pal.a,'#57d0ff','#ff8fb0'][i%3],INK,.15));

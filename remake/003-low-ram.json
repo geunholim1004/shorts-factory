@@ -1,0 +1,198 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-16",
+ "pipeline": "auto-20261216",
+ "episode": 3,
+ "topic": "RAM이 부족하면 왜 컴퓨터가 느려질까",
+ "format": "disaster",
+ "analogy": "RAM은 책상, 저장장치는 멀리 있는 창고",
+ "facts": [
+  "RAM이 가득 차면 운영체제가 덜 쓰는 데이터를 저장장치로 옮긴다(페이징·스왑)",
+  "가장 빠른 NVMe SSD도 RAM보다 훨씬 느리다",
+  "프로그램이나 탭을 닫으면 RAM에 자리가 생긴다"
+ ],
+ "sources": [
+  {
+   "title": "What is virtual memory? (Corsair)",
+   "url": "https://www.corsair.com/us/en/explorer/glossary/what-is-virtual-memory/"
+  },
+  {
+   "title": "Memory paging (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Memory_paging"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "traffic",
+   "params": {
+    "lanes": 3,
+    "speed0": 1,
+    "speed1": 0.06
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "stack",
+   "params": {
+    "layers": 12
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "fetch",
+   "params": {
+    "distance": 0.95,
+    "trips": 3
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "versus",
+   "params": {
+    "a": 0.95,
+    "b": 0.15
+   },
+   "mood": "hot"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "Your Computer Isn't Slow. It's Running Errands",
+   "description": "When RAM fills up, the system moves data out to the drive and fetches it back again.\nThat trip is called paging, and it is much slower than RAM.",
+   "tags": [
+    "RAM",
+    "slow computer",
+    "paging",
+    "memory",
+    "semiconductor"
+   ],
+   "lines": [
+    "Your computer isn't slow. It's stuck running errands.",
+    "RAM is its desk. Every open tab piles more stuff on top.",
+    "When the desk is full, it hauls things to a far away warehouse.",
+    "Even a fast drive is far slower than RAM. So you wait.",
+    "Close a few tabs. Clear desk, fewer errands."
+   ],
+   "captions": [
+    "Not slow. STUCK.",
+    "Every tab PILES up",
+    "Desk FULL. Start hauling!",
+    "Every trip = WAITING",
+    "Clear the DESK"
+   ],
+   "labels": [
+    [
+     "Traffic jam"
+    ],
+    [
+     "RAM = desk"
+    ],
+    [
+     "RAM",
+     "Drive"
+    ],
+    [
+     "RAM",
+     "Drive"
+    ],
+    [
+     "Close some tabs"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "컴퓨터가 느린 게 아니라 심부름 중",
+   "description": "RAM이 가득 차면 컴퓨터는 데이터를 저장장치로 옮겼다가 다시 가져와요.\n이걸 페이징이라고 하는데, RAM보다 훨씬 느려요.",
+   "tags": [
+    "RAM",
+    "컴퓨터 느림",
+    "페이징",
+    "메모리",
+    "반도체"
+   ],
+   "lines": [
+    "컴퓨터가 느린 게 아니에요. 심부름하느라 바쁜 거예요.",
+    "RAM은 책상이에요. 창을 열 때마다 짐이 쌓이죠.",
+    "책상이 꽉 차면, 짐을 먼 창고로 옮기기 시작해요.",
+    "빠른 저장장치도 RAM보다는 훨씬 느려요. 그래서 기다리게 되죠.",
+    "안 쓰는 창을 닫아 보세요. 책상이 비면 심부름도 줄어요."
+   ],
+   "captions": [
+    "느린 게 아니라 심부름 중",
+    "창 하나에 짐 하나",
+    "책상 만원! 창고로 뛰어!",
+    "오갈 때마다 기다림",
+    "책상부터 치우자"
+   ],
+   "labels": [
+    [
+     "꽉 막힘"
+    ],
+    [
+     "RAM = 책상"
+    ],
+    [
+     "RAM",
+     "저장장치"
+    ],
+    [
+     "RAM",
+     "저장장치"
+    ],
+    [
+     "안 쓰는 창 닫기"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "कंप्यूटर धीमा नहीं, चक्कर काट रहा है",
+   "description": "RAM भर जाने पर सिस्टम डेटा को स्टोरेज में भेजता है और फिर वापस लाता है।\nइसे पेजिंग कहते हैं, और यह RAM से बहुत धीमा है।",
+   "tags": [
+    "RAM",
+    "slow computer",
+    "paging",
+    "memory",
+    "semiconductor"
+   ],
+   "lines": [
+    "आपका कंप्यूटर धीमा नहीं है। वो चक्कर काट रहा है।",
+    "RAM उसकी मेज़ है। हर खुला टैब उस पर सामान बढ़ाता है।",
+    "मेज़ भर जाए, तो सामान दूर के गोदाम में भेजना पड़ता है।",
+    "तेज़ स्टोरेज भी RAM से बहुत धीमा है। इसलिए इंतज़ार होता है।",
+    "कुछ टैब बंद कीजिए। मेज़ खाली, चक्कर कम।"
+   ],
+   "captions": [
+    "धीमा नहीं, फँसा हुआ!",
+    "हर टैब, और सामान",
+    "मेज़ फुल! गोदाम भागो!",
+    "हर चक्कर = इंतज़ार",
+    "पहले मेज़ साफ़!"
+   ],
+   "labels": [
+    [
+     "जाम"
+    ],
+    [
+     "RAM = मेज़"
+    ],
+    [
+     "RAM",
+     "स्टोरेज"
+    ],
+    [
+     "RAM",
+     "स्टोरेज"
+    ],
+    [
+     "टैब बंद करें"
+    ]
+   ]
+  }
+ }
+}

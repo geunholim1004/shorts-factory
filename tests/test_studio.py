@@ -1,5 +1,6 @@
 import copy, json, re, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "factory"))
 from studio import director, inbox, schema, sound, voice, render  # noqa: E402
@@ -25,6 +26,12 @@ class T(unittest.TestCase):
         for junk in (None, [], {}, {"beats": [1, 2, 3, 4]}, {"beats": [{}] * 5, "langs": {"KO": 3}}):
             self.assertTrue(schema.clean(junk))
 
+    def test_cut_ending_is_refused(self):
+        for end, ok in (("들 수밖에 없는 생각,", False), ("그래서", False), ("그늘이면 돼요.", True), ("छाँव में ले जाइए।", True), ("정말?”", True)):
+            s = copy.deepcopy(SAMPLE)
+            s["langs"]["KO"]["lines"][-1] = "그러니 햇볕에서 버벅여도 놀라지 마세요. " + end
+            self.assertEqual(not any("끝나지 않음" in e for e in schema.clean(s)), ok, end)
+
     def test_format_not_repeated(self):
         for seed in range(50):
             self.assertNotIn(director.pick_format(["race", "magic", "kitchen"], seed), ["race", "magic", "kitchen"])
@@ -45,6 +52,21 @@ class T(unittest.TestCase):
             return copy.deepcopy(SAMPLE), "m"
         import os; os.environ.pop("OPENAI_API_KEY", None)
         self.assertEqual(director.write("t", "race", "a", ask, lambda m: None)["score"]["hook"], 9)
+
+    def test_slow_or_failing_ai_still_uses_best(self):
+        for slow in (True, False):
+            asked = []
+
+            def ask(prompt):
+                if "편집장이자" in prompt:
+                    return dict(hook=5, clarity=7, accuracy=8, fun=5, problems=["약함"], alt_hooks=[]), "m"
+                asked.append(1)
+                if len(asked) > 1:
+                    raise RuntimeError("혼잡")
+                return copy.deepcopy(SAMPLE), "m"
+            with mock.patch.dict("os.environ", {"OPENAI_API_KEY": ""}), mock.patch.object(director, "WRITE_LIMIT", -1 if slow else 480):
+                self.assertEqual(director.write("t", "race", "a", ask, lambda m: None)["score"]["hook"], 5)
+            self.assertEqual(len(asked), 1 if slow else 2)
 
     def test_timing_matches(self):
         sh = render.show_of(SAMPLE, "EN", voice.guess(SAMPLE["langs"]["EN"]["lines"], "EN"), 1, "H", "S")

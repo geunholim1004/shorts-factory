@@ -1,0 +1,196 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-23",
+ "pipeline": "auto-20261223",
+ "episode": 10,
+ "topic": "AI 칩 옆에는 왜 HBM 메모리를 쌓을까",
+ "format": "detective",
+ "analogy": "느린 AI 칩 사건의 진짜 범인은 메모리로 가는 길",
+ "facts": [
+  "HBM은 D램 다이를 쌓고 실리콘 관통 전극(TSV)으로 위아래를 잇는다",
+  "HBM은 보통 실리콘 인터포저 위에서 프로세서 바로 옆에 놓인다",
+  "한 스택의 데이터 폭은 HBM3까지 1,024비트, HBM4는 2,048비트다"
+ ],
+ "sources": [
+  {
+   "title": "High Bandwidth Memory (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory"
+  },
+  {
+   "title": "JEDEC Officially Releases HBM4 Memory Standard (All About Circuits)",
+   "url": "https://www.allaboutcircuits.com/news/jedec-officially-releases-hbm4-memory-standard"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "fetch",
+   "params": {
+    "distance": 0.95,
+    "trips": 2
+   },
+   "mood": "sleep"
+  },
+  {
+   "stage": "traffic",
+   "params": {
+    "lanes": 1,
+    "speed0": 0.7,
+    "speed1": 0.1
+   },
+   "mood": "angry"
+  },
+  {
+   "stage": "stack",
+   "params": {
+    "layers": 8
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "traffic",
+   "params": {
+    "lanes": 6,
+    "speed0": 0.6,
+    "speed1": 1
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "This AI Chip Isn't Slow. It's Starving.",
+   "description": "AI chips often wait for data. HBM stacks memory dies and connects them with a very wide path right beside the processor.",
+   "tags": [
+    "hbm",
+    "ai chip",
+    "memory",
+    "gpu",
+    "semiconductor"
+   ],
+   "lines": [
+    "This AI chip isn't slow. It's starving for data.",
+    "I followed the clues. The culprit? The road from memory. Way too narrow.",
+    "So engineers stacked memory like a tower, wired straight through the chips.",
+    "Then they parked it next door, with over a thousand data lanes.",
+    "Case closed. The chip was fine. It just needed a shorter trip to lunch."
+   ],
+   "captions": [
+    "It's not slow. It's STARVING.",
+    "Culprit: the NARROW road",
+    "Memory became a TOWER",
+    "1,000+ lanes, right next door",
+    "Case closed. Feed the chip!"
+   ],
+   "labels": [
+    [
+     "AI chip",
+     "Memory"
+    ],
+    [
+     "Memory road"
+    ],
+    [
+     "HBM"
+    ],
+    [
+     "1,024+ bits wide"
+    ],
+    [
+     "Solved"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "AI 칩이 느린 게 아니라 굶고 있었다",
+   "description": "AI 칩은 데이터를 기다리느라 쉴 때가 많아요. HBM은 메모리를 쌓아 칩 바로 옆에 두고 아주 넓은 길로 이어요.",
+   "tags": [
+    "HBM",
+    "AI반도체",
+    "메모리",
+    "GPU",
+    "반도체"
+   ],
+   "lines": [
+    "이 AI 칩, 느린 게 아니에요. 데이터를 굶고 있어요.",
+    "범인을 쫓아 보니, 메모리에서 오는 길이 너무 좁았죠.",
+    "그래서 메모리를 탑처럼 쌓고, 칩을 뚫어 위아래로 이었어요.",
+    "그 탑을 칩 바로 옆에! 데이터 길은 천 개가 넘어요.",
+    "사건 해결. 칩은 멀쩡했고, 밥길이 멀었을 뿐이에요."
+   ],
+   "captions": [
+    "안 느려요. 굶었어요",
+    "범인은 좁은 길!",
+    "메모리를 탑처럼 쌓다",
+    "옆집에 길 1,000개+",
+    "사건 해결! 밥부터 주세요"
+   ],
+   "labels": [
+    [
+     "AI 칩",
+     "메모리"
+    ],
+    [
+     "메모리 길"
+    ],
+    [
+     "HBM"
+    ],
+    [
+     "1,024비트 이상"
+    ],
+    [
+     "해결"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "ये AI चिप धीमी नहीं, भूखी है",
+   "description": "AI चिप अक्सर डेटा का इंतज़ार करती है। HBM मेमोरी को टावर की तरह चढ़ाकर, चौड़े रास्ते से चिप के पास जोड़ देता है।",
+   "tags": [
+    "hbm",
+    "ai chip",
+    "memory",
+    "gpu",
+    "semiconductor"
+   ],
+   "lines": [
+    "ये AI चिप धीमी नहीं है। ये डेटा की भूखी है।",
+    "सुराग़ मिला: मेमोरी से आने वाला रास्ता बहुत तंग था।",
+    "तो इंजीनियरों ने मेमोरी को टावर की तरह चढ़ाया, और चिप के आर-पार जोड़ा।",
+    "और उसे ठीक बग़ल में रखा, हज़ार से ज़्यादा डेटा लेन के साथ।",
+    "केस बंद! चिप ठीक थी, बस खाना दूर से आ रहा था।"
+   ],
+   "captions": [
+    "धीमी नहीं, भूखी है!",
+    "मुजरिम: तंग रास्ता",
+    "मेमोरी बन गई टावर",
+    "बग़ल में, 1,000+ लेन",
+    "केस बंद! चिप को खिलाओ"
+   ],
+   "labels": [
+    [
+     "AI चिप",
+     "मेमोरी"
+    ],
+    [
+     "मेमोरी का रास्ता"
+    ],
+    [
+     "HBM"
+    ],
+    [
+     "1,024+ बिट"
+    ],
+    [
+     "सुलझ गया"
+    ]
+   ]
+  }
+ }
+}
