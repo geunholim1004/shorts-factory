@@ -1,0 +1,193 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-20",
+ "pipeline": "auto-20261220",
+ "episode": 7,
+ "topic": "SSD는 하드디스크보다 왜 빠를까",
+ "format": "race",
+ "analogy": "팔이 뛰어다니는 선수와, 움직이지 않는 선수의 달리기 시합",
+ "facts": [
+  "하드디스크는 팔(헤드)을 옮기고 원판이 돌아오기를 기다려야 읽을 수 있다: 데스크톱용 탐색 약 9ms, 7,200rpm 평균 회전 대기 4.17ms",
+  "SSD에는 움직이는 부품이 없어 이 이동·회전 대기가 없다"
+ ],
+ "sources": [
+  {
+   "title": "Hard disk drive performance characteristics (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Hard_disk_drive_performance_characteristics"
+  },
+  {
+   "title": "Hard disk drive vs. solid-state drive (IBM)",
+   "url": "https://www.ibm.com/think/topics/hard-disk-drive-vs-solid-state-drive"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "versus",
+   "params": {
+    "a": 0.95,
+    "b": 0.22
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "fetch",
+   "params": {
+    "distance": 0.95,
+    "trips": 2
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "traffic",
+   "params": {
+    "lanes": 1,
+    "speed0": 0.5,
+    "speed1": 0.08
+   },
+   "mood": "sleep"
+  },
+  {
+   "stage": "switches",
+   "params": {
+    "speed0": 0.7,
+    "speed1": 1,
+    "heat": 0
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "Your Hard Drive Wastes Time Before It Reads Anything",
+   "description": "A hard drive has to move an arm and wait for a spinning disk. An SSD has no moving parts, so it skips the trip.",
+   "tags": [
+    "ssd",
+    "hard drive",
+    "computer",
+    "storage",
+    "semiconductor"
+   ],
+   "lines": [
+    "Your hard drive wastes time before it reads a single byte.",
+    "Inside, a tiny arm races across a spinning disk, hunting for your file.",
+    "Then it waits for the disk to come around. Again and again.",
+    "An SSD has no arm and no disk. Just electric signals to the right cell.",
+    "Same file, no running around. That's why it feels instant."
+   ],
+   "captions": [
+    "It's losing before it STARTS",
+    "An arm has to go FIND it",
+    "Then it WAITS",
+    "No arm. No disk. Just signals.",
+    "The winner never moved"
+   ],
+   "labels": [
+    [
+     "SSD",
+     "Hard drive"
+    ],
+    [
+     "Arm",
+     "Your file"
+    ],
+    [
+     "Waiting…"
+    ],
+    [],
+    [
+     "SSD wins"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "하드디스크는 읽기도 전에 지고 있다",
+   "description": "하드디스크는 팔을 옮기고 원판이 돌아오길 기다려야 해요. SSD엔 움직이는 부품이 없어서 그 시간이 사라져요.",
+   "tags": [
+    "SSD",
+    "하드디스크",
+    "컴퓨터",
+    "저장장치",
+    "반도체"
+   ],
+   "lines": [
+    "하드디스크는 읽기도 전에 이미 지고 있어요.",
+    "안에서 작은 팔이 도는 원판 위를 뛰어다니며 파일을 찾거든요.",
+    "찾아가도 끝이 아니죠. 원판이 돌아올 때까지 또 기다려요.",
+    "SSD엔 팔도 원판도 없어요. 전기 신호만 톡, 보내면 끝!",
+    "승자는 한 발짝도 안 움직인 선수였네요."
+   ],
+   "captions": [
+    "출발도 전에 지는 중",
+    "팔이 직접 찾으러 뛴다",
+    "도착해도 또 기다림",
+    "팔도 원판도 없다!",
+    "안 움직인 쪽이 이겼다"
+   ],
+   "labels": [
+    [
+     "SSD",
+     "하드디스크"
+    ],
+    [
+     "팔",
+     "내 파일"
+    ],
+    [
+     "기다리는 중…"
+    ],
+    [],
+    [
+     "SSD 승리"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "हार्ड डिस्क पढ़ने से पहले ही हार जाती है",
+   "description": "हार्ड डिस्क को आर्म घुमाना पड़ता है और डिस्क के घूमने का इंतज़ार करना पड़ता है। SSD में कोई हिलने वाला पुर्ज़ा नहीं होता।",
+   "tags": [
+    "ssd",
+    "hard disk",
+    "computer",
+    "storage",
+    "semiconductor"
+   ],
+   "lines": [
+    "आपकी हार्ड डिस्क पढ़ना शुरू करने से पहले ही हार जाती है।",
+    "अंदर एक नन्ही आर्म घूमती डिस्क पर आपकी फ़ाइल ढूँढती फिरती है।",
+    "फिर वो डिस्क के घूमकर आने का इंतज़ार करती है। हर बार।",
+    "SSD में न आर्म है, न डिस्क। बस बिजली के सिग्नल।",
+    "यानी जीता वही, जो अपनी जगह से हिला ही नहीं।"
+   ],
+   "captions": [
+    "शुरू होने से पहले ही हार",
+    "आर्म को दौड़ना पड़ता है",
+    "फिर इंतज़ार…",
+    "न आर्म, न डिस्क। बस सिग्नल।",
+    "जो हिला नहीं, वही जीता"
+   ],
+   "labels": [
+    [
+     "SSD",
+     "हार्ड डिस्क"
+    ],
+    [
+     "आर्म",
+     "आपकी फ़ाइल"
+    ],
+    [
+     "इंतज़ार…"
+    ],
+    [],
+    [
+     "SSD की जीत"
+    ]
+   ]
+  }
+ }
+}
