@@ -61,6 +61,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
+      fail-fast: false      # 한 편이 실패해도 나머지는 끝까지 만든다
       matrix:
         file: ${{ fromJSON(needs.plan.outputs.build) }}
     steps:
