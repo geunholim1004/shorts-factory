@@ -1,0 +1,177 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-17",
+ "pipeline": "auto-20261217",
+ "episode": 4,
+ "topic": "시동을 끄면 차는 어디에 정보를 기억할까",
+ "format": "detective",
+ "analogy": "전원이 꺼져도 주행거리를 붙잡고 있는 '범인' 찾기",
+ "facts": [
+  "RAM은 전원이 끊기면 내용이 사라지는 휘발성 메모리다",
+  "전자식 주행거리계는 값을 비휘발성 메모리에 저장한다",
+  "플래시·EEPROM은 절연막으로 둘러싸인 곳에 전자를 가둬 전원 없이 기억한다"
+ ],
+ "sources": [
+  {
+   "title": "Method and system for securely storing odometer information (US8271161B2)",
+   "url": "https://patents.google.com/patent/US8271161B2/en"
+  },
+  {
+   "title": "EEPROM (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/EEPROM"
+  },
+  {
+   "title": "Flash memory (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Flash_memory"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "phone",
+   "params": {
+    "heat": 0
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "buckets",
+   "params": {
+    "leak": 0.9,
+    "refresh": 0
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "gate",
+   "params": {
+    "cycles": 1
+   },
+   "mood": "smug"
+  },
+  {
+   "stage": "switches",
+   "params": {
+    "speed0": 0.5,
+    "speed1": 0,
+    "heat": 0
+   },
+   "mood": "sleep"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "Your Car Is Off. Who Remembers the Mileage?",
+   "description": "Regular RAM forgets when the power goes off. Cars keep mileage in non-volatile memory, which holds trapped electrons without power.",
+   "tags": [
+    "car",
+    "odometer",
+    "flash memory",
+    "EEPROM",
+    "semiconductor"
+   ],
+   "lines": [
+    "Your car is off. So who's still remembering the mileage?",
+    "Not the RAM. Cut its power, and everything drains away.",
+    "The real keeper is non-volatile memory. It pushes electrons into a sealed trap.",
+    "Then the lights go out, and the electrons stay put.",
+    "Case closed. Your engine sleeps, but your mileage never does."
+   ],
+   "captions": [
+    "Who remembers the MILES?",
+    "RAM? It FORGOT everything.",
+    "Electrons go IN the trap",
+    "Power off. Still THERE.",
+    "Case CLOSED"
+   ],
+   "labels": [
+    [],
+    [],
+    [
+     "Sealed trap"
+    ],
+    [],
+    [
+     "No power needed"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "시동 꺼진 차, 주행거리는 누가 기억할까",
+   "description": "RAM은 전원이 꺼지면 내용을 잊어요. 주행거리는 전원 없이도 기억하는 비휘발성 메모리에 저장돼요.",
+   "tags": [
+    "자동차",
+    "주행거리",
+    "플래시 메모리",
+    "EEPROM",
+    "반도체"
+   ],
+   "lines": [
+    "시동이 꺼졌어요. 그럼 주행거리는 누가 기억하고 있을까요?",
+    "RAM은 아니에요. 전기가 끊기면 전부 새어 나가거든요.",
+    "진짜 주인공은 비휘발성 메모리. 전자를 꽉 막힌 방에 밀어 넣어요.",
+    "이제 전기가 꺼져도, 전자는 그 자리에 남아요.",
+    "사건 해결! 엔진은 자도, 주행거리는 잊지 않아요."
+   ],
+   "captions": [
+    "범인은 누구?",
+    "RAM은 전부 까먹음",
+    "전자를 가둬라!",
+    "불 꺼져도 그대로",
+    "사건 해결!"
+   ],
+   "labels": [
+    [],
+    [],
+    [
+     "꽉 막힌 방"
+    ],
+    [],
+    [
+     "전기 없이 기억"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "गाड़ी बंद है, तो माइलेज किसे याद है?",
+   "description": "RAM बिजली जाते ही भूल जाती है। गाड़ी का माइलेज नॉन-वोलाटाइल मेमोरी में रहता है, जो बिना बिजली के भी याद रखती है।",
+   "tags": [
+    "car",
+    "odometer",
+    "flash memory",
+    "EEPROM",
+    "semiconductor"
+   ],
+   "lines": [
+    "गाड़ी बंद है। तो माइलेज किसे याद है?",
+    "RAM को नहीं। बिजली गई, तो उसका सब कुछ बह जाता है।",
+    "असली हीरो है नॉन-वोलाटाइल मेमोरी। ये इलेक्ट्रॉन को बंद कमरे में डाल देती है।",
+    "फिर बिजली चली जाए, तब भी इलेक्ट्रॉन वहीं रहते हैं।",
+    "केस सुलझ गया। इंजन सोता है, पर माइलेज याद रहता है।"
+   ],
+   "captions": [
+    "माइलेज किसे याद है?",
+    "RAM सब भूल गई!",
+    "इलेक्ट्रॉन अंदर बंद!",
+    "बिजली बंद, याद बाकी",
+    "केस सुलझ गया!"
+   ],
+   "labels": [
+    [],
+    [],
+    [
+     "बंद कमरा"
+    ],
+    [],
+    [
+     "बिना बिजली याद"
+    ]
+   ]
+  }
+ }
+}

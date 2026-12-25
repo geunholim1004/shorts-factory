@@ -1,0 +1,186 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-18",
+ "pipeline": "auto-20261218",
+ "episode": 5,
+ "topic": "노트북 RAM, 왜 어떤 모델은 추가할 수 없을까",
+ "format": "confession",
+ "analogy": "붙박이 가구가 된 RAM의 고백",
+ "facts": [
+  "얇은 노트북은 공간을 아끼려고 RAM을 메인보드에 납땜하는 경우가 많다",
+  "납땜된 RAM은 일반 사용자가 추가·교체하기 어렵고, 슬롯(SO-DIMM)이나 LPCAMM2 모듈은 교체할 수 있다"
+ ],
+ "sources": [
+  {
+   "title": "What is CAMM2? (Tom's Hardware)",
+   "url": "https://www.tomshardware.com/pc-components/motherboards/what-is-camm2"
+  },
+  {
+   "title": "SO-DIMM (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/SO-DIMM"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "puzzle",
+   "params": {},
+   "mood": "scared"
+  },
+  {
+   "stage": "scale",
+   "params": {},
+   "mood": "wow"
+  },
+  {
+   "stage": "stack",
+   "params": {
+    "layers": 4
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "phone",
+   "params": {
+    "heat": 0
+   },
+   "mood": "angry"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "I'm Laptop RAM, and I Can Never Leave",
+   "description": "Many thin laptops solder the memory to the board to save space, so it can't be swapped later.\nCheck for a memory slot before you buy.",
+   "tags": [
+    "laptop",
+    "RAM upgrade",
+    "soldered RAM",
+    "SO-DIMM",
+    "semiconductor"
+   ],
+   "lines": [
+    "I'm your laptop's memory. And I can never leave.",
+    "Look closer. A memory slot takes up precious room inside.",
+    "So makers of thin laptops often solder me flat onto the board.",
+    "The catch? If you need more of me later, you're out of luck.",
+    "So before you buy, check for a slot. Or get enough of me."
+   ],
+   "captions": [
+    "I can NEVER leave",
+    "A slot needs SPACE",
+    "SOLDERED flat",
+    "Upgrade? DENIED",
+    "CHECK first"
+   ],
+   "labels": [
+    [
+     "Stuck here"
+    ],
+    [
+     "Laptop",
+     "Slot"
+    ],
+    [
+     "No slot"
+    ],
+    [
+     "Need more RAM"
+    ],
+    [
+     "Got a slot?"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "나는 노트북 RAM, 평생 못 나갑니다",
+   "description": "얇은 노트북은 공간을 아끼려고 RAM을 메인보드에 납땜하는 경우가 많아요. 그러면 나중에 바꾸기 어려워요.\n사기 전에 메모리 슬롯이 있는지 확인하세요.",
+   "tags": [
+    "노트북",
+    "RAM 추가",
+    "납땜 램",
+    "메모리 슬롯",
+    "반도체"
+   ],
+   "lines": [
+    "저는 노트북 RAM이에요. 평생 여기서 못 나가요.",
+    "안을 들여다보면, 메모리 슬롯은 자리를 꽤 차지해요.",
+    "그래서 얇은 노트북은 저를 보드에 납작하게 납땜하곤 해요.",
+    "문제는 나중에 RAM이 모자라도, 더 끼울 데가 없다는 거죠.",
+    "그러니 사기 전에 슬롯부터 보세요. 없으면 넉넉하게!"
+   ],
+   "captions": [
+    "평생 못 나가요",
+    "슬롯은 자리를 먹는다",
+    "납작하게 납땜!",
+    "추가? 거절당함",
+    "사기 전에 확인!"
+   ],
+   "labels": [
+    [
+     "붙박이 신세"
+    ],
+    [
+     "노트북",
+     "슬롯"
+    ],
+    [
+     "슬롯 없음"
+    ],
+    [
+     "RAM 부족"
+    ],
+    [
+     "슬롯 있나요?"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "मैं लैपटॉप की RAM हूँ, और यहीं कैद हूँ",
+   "description": "कई पतले लैपटॉप में जगह बचाने के लिए RAM को बोर्ड पर सोल्डर किया जाता है, इसलिए बाद में बदलना मुश्किल है।\nखरीदने से पहले मेमोरी स्लॉट देख लें।",
+   "tags": [
+    "laptop",
+    "RAM upgrade",
+    "soldered RAM",
+    "SO-DIMM",
+    "semiconductor"
+   ],
+   "lines": [
+    "मैं आपके लैपटॉप की RAM हूँ। और मैं यहाँ से कभी नहीं निकल सकती।",
+    "अंदर देखिए। मेमोरी स्लॉट काफ़ी जगह लेता है।",
+    "इसलिए पतले लैपटॉप में मुझे अक्सर बोर्ड पर सोल्डर कर देते हैं।",
+    "दिक्कत? बाद में ज़्यादा RAM चाहिए, तो लगाने की जगह नहीं।",
+    "तो खरीदने से पहले स्लॉट देखिए। या ज़्यादा RAM लीजिए।"
+   ],
+   "captions": [
+    "यहाँ से निकलना मना है",
+    "स्लॉट को जगह चाहिए",
+    "सीधे बोर्ड पर सोल्डर!",
+    "अपग्रेड? नामुमकिन",
+    "खरीदने से पहले देखें"
+   ],
+   "labels": [
+    [
+     "हमेशा यहीं"
+    ],
+    [
+     "लैपटॉप",
+     "स्लॉट"
+    ],
+    [
+     "स्लॉट नहीं"
+    ],
+    [
+     "RAM कम है"
+    ],
+    [
+     "स्लॉट है क्या?"
+    ]
+   ]
+  }
+ }
+}

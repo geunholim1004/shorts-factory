@@ -1,0 +1,188 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-14",
+ "pipeline": "auto-20261214",
+ "episode": 2,
+ "topic": "DRAM은 왜 계속 새로고침해야 하나 (리프레시)",
+ "format": "magic",
+ "analogy": "비트 하나는 물이 새는 작은 컵",
+ "facts": [
+  "DRAM 셀은 커패시터의 전하로 비트를 저장하고, 전하가 새기 때문에 행 단위로 읽고 다시 써서 되살린다",
+  "보통 온도에서 모든 행을 DDR4는 64ms, DDR5는 32ms 안에 한 번씩 채우고, 85°C를 넘으면 두 배 자주 채운다(대본에는 숫자 없음)",
+  "말은 2026-12-22 승인된 대본 그대로"
+ ],
+ "sources": [
+  {
+   "title": "Micron 16Gb DDR5 SDRAM data sheet",
+   "url": "https://www.mouser.com/datasheet/2/671/16gb_ddr5_sdram_diereva-3193781.pdf"
+  },
+  {
+   "title": "HiRA (arXiv 2209.10198)",
+   "url": "https://arxiv.org/pdf/2209.10198"
+  },
+  {
+   "title": "Memory refresh (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Memory_refresh"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "switches",
+   "params": {
+    "speed0": 0.6,
+    "speed1": 1,
+    "heat": 0
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "buckets",
+   "params": {
+    "leak": 0.85,
+    "refresh": 0
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "refresh",
+   "params": {
+    "sweeps": 2,
+    "heat": 0
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "heat",
+   "params": {
+    "from": 0.15,
+    "to": 1
+   },
+   "mood": "hot"
+  },
+  {
+   "stage": "refresh",
+   "params": {
+    "sweeps": 4,
+    "heat": 1
+   },
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "Your RAM Rewrites Itself Nonstop",
+   "description": "Every bit in DRAM is charge in a tiny capacitor that slowly drains, so the chip keeps reading and refilling it, row by row.\nAt normal temperatures, every row is typically refreshed within 64 ms on DDR4 and within 32 ms on DDR5. Above 85°C, it happens twice as often.",
+   "tags": [
+    "DRAM",
+    "memory",
+    "refresh",
+    "semiconductor",
+    "RAM"
+   ],
+   "lines": [
+    "Your RAM is quietly rewriting itself. Right now.",
+    "Every bit lives as charge in a tiny cup, a capacitor. And every cup slowly drains.",
+    "So before a 1 drains into a 0, the chip reads each row and tops it back up. That's refresh.",
+    "Heat drains cups faster,",
+    "so a hot chip refreshes more often."
+   ],
+   "captions": [
+    "Rewriting itself. RIGHT NOW.",
+    "1 bit = 1 LEAKY cup",
+    "Read, then REFILL",
+    "Hot cups leak FASTER",
+    "Hot = more refresh"
+   ],
+   "labels": [
+    [],
+    [],
+    [
+     "Refresh"
+    ],
+    [
+     "Heat"
+    ],
+    [
+     "Refresh x2"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "RAM은 쉬지 않고 자기를 다시 쓴다",
+   "description": "DRAM의 비트는 작은 커패시터에 담긴 전하라서 조금씩 새요. 그래서 칩이 한 줄씩 읽고 다시 채워요.\n보통 온도에서 모든 줄을 DDR4는 64ms, DDR5는 32ms 안에 한 번씩 채우고, 85°C를 넘으면 두 배 자주 채워요.",
+   "tags": [
+    "DRAM",
+    "메모리",
+    "리프레시",
+    "반도체",
+    "RAM"
+   ],
+   "lines": [
+    "지금 이 순간에도, RAM은 몰래 자기 자신을 다시 쓰고 있어요.",
+    "0과 1은 작은 컵, 커패시터에 담긴 전하예요. 그런데 이 컵은 조금씩 새요.",
+    "그래서 1이 0으로 바뀌기 전에, 칩이 줄마다 읽고 다시 가득 채워요. 이게 리프레시예요.",
+    "뜨거우면 더 빨리 새서,",
+    "칩이 더 자주 채워야 해요."
+   ],
+   "captions": [
+    "지금도 몰래 다시 쓰는 중",
+    "비트 하나 = 새는 컵 하나",
+    "읽고, 다시 채운다!",
+    "뜨거우면 더 빨리 샌다",
+    "뜨거울수록 더 자주"
+   ],
+   "labels": [
+    [],
+    [],
+    [
+     "리프레시"
+    ],
+    [
+     "열"
+    ],
+    [
+     "리프레시 2배"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "आपकी RAM खुद को लगातार दोबारा लिखती है",
+   "description": "DRAM का हर बिट एक छोटे कैपेसिटर में चार्ज है, जो धीरे-धीरे खाली होता है। इसलिए चिप हर लाइन को पढ़कर फिर से भरती है।\nसामान्य तापमान पर DDR4 में 64 ms और DDR5 में 32 ms के अंदर हर लाइन एक बार भरी जाती है।",
+   "tags": [
+    "DRAM",
+    "memory",
+    "refresh",
+    "semiconductor",
+    "RAM"
+   ],
+   "lines": [
+    "आपकी RAM इसी वक़्त चुपचाप खुद को दोबारा लिख रही है।",
+    "हर बिट एक छोटे कप, यानी कैपेसिटर, में चार्ज बनकर रहता है। और हर कप धीरे-धीरे खाली होता है।",
+    "इसलिए 1 के 0 बनने से पहले, चिप हर लाइन को पढ़कर फिर से भर देती है। इसे रिफ्रेश कहते हैं।",
+    "गर्मी में कप जल्दी खाली होते हैं,",
+    "इसलिए गरम चिप को और जल्दी रिफ्रेश करना पड़ता है।"
+   ],
+   "captions": [
+    "अभी, इसी वक़्त!",
+    "1 बिट = 1 रिसता कप",
+    "पढ़ो, फिर भरो!",
+    "गर्मी में तेज़ रिसाव",
+    "ज़्यादा गर्मी, ज़्यादा रिफ्रेश"
+   ],
+   "labels": [
+    [],
+    [],
+    [
+     "रिफ्रेश"
+    ],
+    [
+     "गर्मी"
+    ],
+    [
+     "रिफ्रेश x2"
+    ]
+   ]
+  }
+ }
+}

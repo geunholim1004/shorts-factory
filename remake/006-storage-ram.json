@@ -1,0 +1,181 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "date": "2026-12-19",
+ "pipeline": "auto-20261219",
+ "episode": 6,
+ "topic": "휴대폰 저장공간과 RAM은 무엇이 다를까",
+ "format": "kitchen",
+ "analogy": "저장공간은 식료품 창고, RAM은 조리대",
+ "facts": [
+  "저장공간은 전원이 꺼져도 남는 비휘발성, RAM은 완전히 끄면 지워지는 휘발성 메모리다",
+  "RAM이 많으면 더 많은 앱을 바로 쓸 수 있게 띄워 둘 수 있다",
+  "휴대폰을 살 때 고르는 '128GB, 256GB'는 저장공간이다"
+ ],
+ "sources": [
+  {
+   "title": "Memory vs. storage: What to know when buying a new smartphone (Popular Science)",
+   "url": "https://www.popsci.com/technology/memory-vs-storage/"
+  },
+  {
+   "title": "Random-access memory (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Random-access_memory"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "phone",
+   "params": {
+    "heat": 0
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "fetch",
+   "params": {
+    "distance": 0.8,
+    "trips": 2
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "stack",
+   "params": {
+    "layers": 6
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "buckets",
+   "params": {
+    "leak": 0.9,
+    "refresh": 0
+   },
+   "mood": "scared"
+  },
+  {
+   "stage": "punch",
+   "params": {},
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "More Storage Won't Help Your Phone Juggle Apps",
+   "description": "Storage keeps your photos when the phone is off. RAM is the workspace for open apps, and it is wiped at power off.",
+   "tags": [
+    "phone",
+    "RAM vs storage",
+    "smartphone",
+    "memory",
+    "semiconductor"
+   ],
+   "lines": [
+    "More storage won't help your phone juggle more apps.",
+    "Storage is the pantry. RAM is the counter, where cooking happens.",
+    "Open an app, and it lands on the counter. Bigger counter, more dishes.",
+    "But switch the phone off, and the counter is wiped clean.",
+    "Too many photos? You need storage. Too many apps? You need RAM."
+   ],
+   "captions": [
+    "Wrong kind of SPACE",
+    "Pantry vs COUNTER",
+    "Bigger counter, MORE apps",
+    "Power off = WIPED",
+    "Photos or APPS?"
+   ],
+   "labels": [
+    [],
+    [
+     "RAM",
+     "Storage"
+    ],
+    [
+     "RAM = counter"
+    ],
+    [],
+    [
+     "Pick the right one"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "저장공간 늘려도 앱은 더 못 띄운다",
+   "description": "저장공간은 전원을 꺼도 사진이 남는 곳, RAM은 지금 여는 앱이 올라가는 작업대예요. RAM은 전원을 끄면 비워져요.",
+   "tags": [
+    "휴대폰",
+    "RAM",
+    "저장공간",
+    "스마트폰",
+    "반도체"
+   ],
+   "lines": [
+    "저장공간을 늘려도, 앱을 더 많이 띄울 수는 없어요.",
+    "저장공간은 식료품 창고, RAM은 요리하는 조리대거든요.",
+    "앱을 열면 조리대에 올라와요. 넓을수록 한 번에 여러 요리!",
+    "그런데 전원을 끄면, 조리대는 싹 비워져요.",
+    "사진이 많으면 저장공간, 앱을 많이 쓰면 RAM을 보세요."
+   ],
+   "captions": [
+    "그 공간이 아니에요",
+    "창고냐 조리대냐",
+    "조리대가 넓으면 여러 앱",
+    "전원 끄면 싹 비움",
+    "사진이냐 앱이냐"
+   ],
+   "labels": [
+    [],
+    [
+     "RAM",
+     "저장공간"
+    ],
+    [
+     "RAM = 조리대"
+    ],
+    [],
+    [
+     "알맞게 고르기"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "ज़्यादा स्टोरेज से ज़्यादा ऐप नहीं चलते",
+   "description": "स्टोरेज में फ़ोटो फ़ोन बंद होने पर भी रहती हैं। RAM खुले ऐप की काम करने की जगह है, जो फ़ोन बंद होते ही खाली हो जाती है।",
+   "tags": [
+    "phone",
+    "RAM vs storage",
+    "smartphone",
+    "memory",
+    "semiconductor"
+   ],
+   "lines": [
+    "स्टोरेज बढ़ाने से फ़ोन ज़्यादा ऐप नहीं संभाल पाएगा।",
+    "स्टोरेज है राशन का गोदाम। RAM है किचन का काउंटर।",
+    "ऐप खोलो, तो वो काउंटर पर आता है। बड़ा काउंटर, ज़्यादा डिश।",
+    "पर फ़ोन बंद करते ही काउंटर पूरा साफ़ हो जाता है।",
+    "ज़्यादा फ़ोटो? स्टोरेज लीजिए। ज़्यादा ऐप? RAM देखिए।"
+   ],
+   "captions": [
+    "ये वाली जगह नहीं!",
+    "गोदाम या काउंटर?",
+    "बड़ा काउंटर, ज़्यादा ऐप",
+    "फ़ोन बंद = सब साफ़",
+    "फ़ोटो या ऐप?"
+   ],
+   "labels": [
+    [],
+    [
+     "RAM",
+     "स्टोरेज"
+    ],
+    [
+     "RAM = काउंटर"
+    ],
+    [],
+    [
+     "सही चीज़ चुनें"
+    ]
+   ]
+  }
+ }
+}
