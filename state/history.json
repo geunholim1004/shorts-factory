@@ -61,6 +61,13 @@
       "pipeline": "auto-20261225",
       "episode": 12,
       "format": "kitchen"
+    },
+    {
+      "date": "2026-12-26",
+      "topic": "칩 하나에 트랜지스터가 몇 개나 들어갈까",
+      "pipeline": "auto-20261226",
+      "episode": 13,
+      "format": "race"
     }
   ]
 }
