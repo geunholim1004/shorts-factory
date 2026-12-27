@@ -68,6 +68,13 @@
       "pipeline": "auto-20261226",
       "episode": 13,
       "format": "race"
+    },
+    {
+      "date": "2026-12-27",
+      "topic": "트랜지스터는 어떻게 스위치가 될까",
+      "pipeline": "auto-20261227",
+      "episode": 14,
+      "format": "detective"
     }
   ]
 }
