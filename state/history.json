@@ -75,6 +75,13 @@
       "pipeline": "auto-20261227",
       "episode": 14,
       "format": "detective"
+    },
+    {
+      "date": "2026-12-28",
+      "topic": "3나노 같은 공정 숫자는 무엇을 뜻할까",
+      "pipeline": "auto-20261228",
+      "episode": 15,
+      "format": "confession"
     }
   ]
 }
