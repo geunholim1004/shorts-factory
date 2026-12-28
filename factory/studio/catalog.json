@@ -4,6 +4,7 @@
  "heat":    {"desc":"칩이 달아오르고 온도계가 from→to로 움직임(식으면 to가 작게)","params":{"from":[0,1,0.1],"to":[0,1,1]},"labels":1},
  "traffic": {"desc":"차로 위 데이터 자동차. lanes=차로 수(대역폭), speed0→speed1 (작아지면 브레이크등)","params":{"lanes":[1,6,3],"speed0":[0,1,0.8],"speed1":[0,1,0.8]},"labels":1},
  "buckets": {"desc":"DRAM 셀을 물컵으로. leak=새는 정도, refresh=장면 동안 다시 채우는 횟수(0이면 안 채움)","params":{"leak":[0,0.9,0.6],"refresh":[0,4,2]},"labels":0},
+ "refresh": {"desc":"읽기 줄이 위에서 아래로 훑으며 새던 컵을 한 줄씩 다시 채움(DRAM 리프레시). sweeps=훑는 횟수, heat=뜨거움(색이 붉어지고 더 빨리 샘)","params":{"sweeps":[1,5,2],"heat":[0,1,0]},"labels":1},
  "stack":   {"desc":"칩 층이 위에서 쿵쿵 쌓임(HBM·3D NAND)","params":{"layers":[2,12,8]},"labels":1},
  "versus":  {"desc":"둘의 달리기 대결. a,b=도달 비율(느낌용이지 정확한 배수가 아님). 이름표 2개 필수","params":{"a":[0.1,1,0.95],"b":[0.1,1,0.3]},"labels":2},
  "gate":    {"desc":"트랜지스터 문. 열리면 전자들이 지나감. cycles 1=한 번 열림, 2 이상=여닫기 반복","params":{"cycles":[1,4,1]},"labels":1},
