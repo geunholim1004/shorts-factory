@@ -50,6 +50,8 @@ def clean(s):
             for c in x["captions"]:
                 if len(c) > CAP_MAX[L]:
                     errs.append(f"{L} 자막이 김: {c}")
+            if not re.search(r"[.!?।][\"'”’)]*$", x["lines"][-1].strip()):
+                errs.append(f"{L} 마지막 말이 문장으로 끝나지 않음(끊겨 들림): {x['lines'][-1][-20:]}")
             n = len(" ".join(x["lines"]))
             if not TOTAL[L][0] <= n <= TOTAL[L][1]:
                 errs.append(f"{L} 말 길이 {n}자 (허용 {TOTAL[L]})")

@@ -29,6 +29,7 @@ def _noise(sec, d, smooth=1):
 
 FX = {"phone": lambda: _sweep(260, 780, .25, .12), "switches": lambda: np.concatenate([np.pad(_noise(.03, .006), (0, 2600)) for _ in range(9)]),
       "heat": lambda: _noise(1.0, .5, 5) * .7, "traffic": lambda: _sweep(1500, 420, .5, .28) * .5, "buckets": lambda: _sweep(420, 1100, .13, .06),
+      "refresh": lambda: np.concatenate([np.pad(_sweep(500 + 120 * i, 900 + 160 * i, .16, .08), (0, 4000)) for i in range(4)]) * .7,
       "stack": lambda: np.concatenate([np.pad(_sweep(170, 60, .15, .05), (0, 5000)) for _ in range(6)]), "versus": lambda: _tone(880, .5, .3),
       "gate": lambda: _sweep(200, 70, .3, .1), "scale": lambda: _sweep(180, 1700, .7, .5) * .6, "fetch": lambda: np.concatenate([np.pad(_noise(.04, .012, 4), (0, 5000)) for _ in range(8)]),
       "bits": lambda: np.pad(_noise(.35, .09), (int(.7 * SR), 0)), "light": lambda: _sweep(1300, 1700, .9, .6) * .4, "puzzle": lambda: _sweep(300, 900, .2, .08),
