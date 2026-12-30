@@ -82,6 +82,13 @@
       "pipeline": "auto-20261228",
       "episode": 15,
       "format": "confession"
+    },
+    {
+      "date": "2026-12-30",
+      "topic": "반도체는 왜 먼지 하나 없는 클린룸에서 만들까",
+      "pipeline": "auto-20261230",
+      "episode": 16,
+      "format": "kitchen"
     }
   ]
 }
