@@ -38,7 +38,7 @@
     "그러니 숫자 말고, 실제 속도와 배터리를 비교하세요!"
    ],
    "captions": ["3은 잰 크기가 아니다!", "옛날엔 문 길이였다", "선 간격도 약 24나노", "3나노 = 세대 이름", "속도와 배터리를 보자"],
-   "labels": [[], ["문 길이"], ["3나노 칩", "선 간격 약 24나노"], ["3나노 세대", "5나노 세대"], ["숫자는 이름일 뿐!"]]
+   "labels": [[], ["문 길이"], ["머리카락 한 올", "선 간격 약 24나노"], ["3나노 세대", "5나노 세대"], ["숫자는 이름일 뿐!"]]
   },
   "EN": {
    "title": "My 3nm Chip Has a Confession",
@@ -52,7 +52,7 @@
     "So skip the number. Compare real speed and battery life!"
    ],
    "captions": ["3 is NOT a measurement", "It once meant GATE LENGTH", "Wires: about 24 nm apart", "3nm = a GENERATION name", "Check the REAL speed"],
-   "labels": [[], ["Gate length"], ["3nm chip", "About 24 nm apart"], ["3nm gen", "5nm gen"], ["Just a name!"]]
+   "labels": [[], ["Gate length"], ["Human hair", "About 24 nm apart"], ["3nm gen", "5nm gen"], ["Just a name!"]]
   },
   "HI": {
    "title": "3nm चिप का राज़: यह 3 कोई नाप नहीं",
@@ -66,7 +66,7 @@
     "तो नंबर छोड़िए, असली स्पीड और बैटरी देखिए!"
    ],
    "captions": ["यह 3 कोई नाप नहीं!", "पहले गेट की लंबाई थी", "तार करीब 24nm दूर", "3nm = पीढ़ी का नाम", "स्पीड और बैटरी देखिए"],
-   "labels": [[], ["गेट की लंबाई"], ["3nm चिप", "करीब 24nm दूर"], ["3nm पीढ़ी", "5nm पीढ़ी"], ["बस एक नाम है!"]]
+   "labels": [[], ["गेट की लंबाई"], ["इंसान का बाल", "करीब 24nm दूर"], ["3nm पीढ़ी", "5nm पीढ़ी"], ["बस एक नाम है!"]]
   }
  }
 }
