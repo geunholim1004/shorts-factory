@@ -15,6 +15,10 @@
  ],
  "sources": [
   {
+   "title": "How to Install RAM in a Laptop (Dell)",
+   "url": "https://www.dell.com/en-us/blog/how-to-install-ram-in-a-laptop-step-by-step-guide"
+  },
+  {
    "title": "What is CAMM2? (Tom's Hardware)",
    "url": "https://www.tomshardware.com/pc-components/motherboards/what-is-camm2"
   },
@@ -64,7 +68,7 @@
  ],
  "langs": {
   "EN": {
-   "title": "I'm Laptop RAM, and I Can Never Leave",
+   "title": "I'm Laptop RAM, Soldered In Place",
    "description": "Many thin laptops solder the memory to the board to save space, so it can't be swapped later.\nCheck for a memory slot before you buy.",
    "tags": [
     "laptop",
@@ -106,7 +110,7 @@
    ]
   },
   "KO": {
-   "title": "나는 노트북 RAM, 평생 못 나갑니다",
+   "title": "나는 노트북에 납땜된 RAM입니다",
    "description": "얇은 노트북은 공간을 아끼려고 RAM을 메인보드에 납땜하는 경우가 많아요. 그러면 나중에 바꾸기 어려워요.\n사기 전에 메모리 슬롯이 있는지 확인하세요.",
    "tags": [
     "노트북",
@@ -148,7 +152,7 @@
    ]
   },
   "HI": {
-   "title": "मैं लैपटॉप की RAM हूँ, और यहीं कैद हूँ",
+   "title": "मैं लैपटॉप की RAM हूँ, बोर्ड पर सोल्डर",
    "description": "कई पतले लैपटॉप में जगह बचाने के लिए RAM को बोर्ड पर सोल्डर किया जाता है, इसलिए बाद में बदलना मुश्किल है।\nखरीदने से पहले मेमोरी स्लॉट देख लें।",
    "tags": [
     "laptop",
