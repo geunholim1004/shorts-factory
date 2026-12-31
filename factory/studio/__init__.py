@@ -20,7 +20,7 @@ def film_all(s, ep, series, work, target, tts, duration, log, langs=("KO", "EN",
     secret = msg[(ep - 11) % len(msg)]
     # 음성을 먼저 만든다: 브라우저가 열린 동안에는 edge-tts(asyncio)를 쓸 수 없다
     says = {L: voice.make(s["langs"][L]["lines"], L, work, tts, duration, log) if tts else (None, voice.guess(s["langs"][L]["lines"], L)) for L in langs}
-    with render.studio() as page:
+    with render.studio(s.get("look", "city")) as page:
         for L in langs:
             v, durs = says[L]
             show = render.show_of(s, L, durs, ep, secret, series[L])

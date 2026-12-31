@@ -14,7 +14,16 @@ class T(unittest.TestCase):
     def test_every_stage_is_drawn_and_has_sound(self):
         js = (ROOT / "factory/studio/web/stages.js").read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r"^ (\w+)\(a\)\{", js, re.M)), set(schema.CATALOG))
-        self.assertEqual(set(sound.FX), set(schema.CATALOG))
+        self.assertEqual(set(sound.FX), set(schema.CATALOG) | set(schema.CATALOG3D))
+
+    def test_3d_look(self):
+        js = (ROOT / "factory/studio/web3d/look.js").read_text(encoding="utf-8")
+        self.assertEqual(set(re.findall(r"^ (\w+)\(\)\{", js, re.M)), set(schema.CATALOG3D))
+        s = json.loads((ROOT / "remake/015-node-name.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema.clean(copy.deepcopy(s)), [])
+        s["langs"]["KO"]["labels"][3].pop()
+        self.assertTrue(any("이름표 5개" in e for e in schema.clean(copy.deepcopy(s))))
+        self.assertTrue(schema.clean({**s, "look": "nope"}))
 
     def test_bad_values(self):
         s = copy.deepcopy(SAMPLE)

@@ -24,7 +24,7 @@ else:
     L = args[1] if len(args) > 1 else "EN"
     if "--stills" in sys.argv:
         show = render.show_of(s, L, voice.guess(s["langs"][L]["lines"], L), 11, "H", SERIES[L])
-        with render.studio() as pg:
+        with render.studio(s.get("look", "city")) as pg:
             for i, b in enumerate(show["beats"]):
                 render.still(pg, show, b["start"] + b["dur"] * .7, OUT / f"still_{L}_{i}.jpg")
     else:

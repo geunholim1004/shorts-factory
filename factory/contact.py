@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """점검용 장면 모음: python factory/contact.py 영상폴더 저장폴더 → 회차마다 그림 1장(언어 3줄 × 시점 6칸)과 summary.txt"""
-import json, re, subprocess, sys
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 POINTS = (.04, .25, .45, .65, .85, .97)
@@ -13,6 +13,8 @@ def run(*a):
 def main(src, dst):
     dst.mkdir(parents=True, exist_ok=True)
     lines = []
+    for v in src.glob("*_voice.*"):
+        shutil.copy(v, dst / v.name)
     for rv in sorted(src.glob("*_review.json")):
         base, tiles = rv.name[: -len("_review.json")], []
         for L in ("KO", "EN", "HI"):

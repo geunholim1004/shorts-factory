@@ -4,6 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CATALOG = json.loads((HERE / "catalog.json").read_text(encoding="utf-8"))
+CATALOG3D = json.loads((HERE / "catalog3d.json").read_text(encoding="utf-8"))   # "look": "nano3d" 전용 장면
 FORMATS = json.loads((HERE / "formats.json").read_text(encoding="utf-8"))
 MOODS = ["happy", "scared", "hot", "cold", "wow", "smug", "sleep", "angry"]
 LANGS = ["KO", "EN", "HI"]
@@ -15,6 +16,9 @@ def clean(s):
     """고칠 수 있는 것은 고치고, 못 고치는 문제는 목록으로 돌려준다."""
     if not isinstance(s, dict):
         return ["JSON 객체가 아님"]
+    if s.setdefault("look", "city") not in ("city", "nano3d"):
+        return [f"look '{s['look']}' 없음"]
+    stages, most = (CATALOG3D, 5) if s["look"] == "nano3d" else (CATALOG, 2)
     errs, beats = [], s.get("beats")
     if s.get("format") not in FORMATS:
         errs.append("format 이 목록에 없음")
@@ -23,7 +27,7 @@ def clean(s):
     if not all(isinstance(b, dict) for b in beats):
         return errs + ["beats 형식 오류"]
     for i, b in enumerate(beats):
-        cat = CATALOG.get(b.get("stage"))
+        cat = stages.get(b.get("stage"))
         if not cat:
             errs.append(f"{i+1}번 장면 stage '{b.get('stage')}' 없음"); continue
         if i and b["stage"] == beats[i - 1].get("stage"):
@@ -48,7 +52,7 @@ def clean(s):
                 errs.append(f"{L}.{k} 는 장면 수({len(beats)})와 같은 개수의 문장이어야 함"); break
         else:
             for c in x["captions"]:
-                if len(c) > CAP_MAX[L]:
+                if len(c.replace("*", "")) > CAP_MAX[L]:
                     errs.append(f"{L} 자막이 김: {c}")
             if not re.search(r"[.!?।][\"'”’)]*$", x["lines"][-1].strip()):
                 errs.append(f"{L} 마지막 말이 문장으로 끝나지 않음(끊겨 들림): {x['lines'][-1][-20:]}")
@@ -56,10 +60,12 @@ def clean(s):
             if not TOTAL[L][0] <= n <= TOTAL[L][1]:
                 errs.append(f"{L} 말 길이 {n}자 (허용 {TOTAL[L]})")
         lab = x.get("labels") if isinstance(x.get("labels"), list) else []
-        x["labels"] = [[str(q)[:18] for q in (lab[i] if i < len(lab) and isinstance(lab[i], list) else [])][:2] for i in range(len(beats))]
+        x["labels"] = [[str(q)[:18 if most == 2 else 26] for q in (lab[i] if i < len(lab) and isinstance(lab[i], list) else [])][:most] for i in range(len(beats))]
         for i, b in enumerate(beats):
-            need = CATALOG.get(b.get("stage"), {}).get("labels", 0)
-            if need == 2 and b["stage"] != "bits" and len(x["labels"][i]) < 2:
+            need = stages.get(b.get("stage"), {}).get("labels", 0)
+            if most > 2 and len(x["labels"][i]) != need:
+                errs.append(f"{L} {i+1}번 장면({b['stage']})은 이름표 {need}개 필요")
+            if most == 2 and need == 2 and b["stage"] != "bits" and len(x["labels"][i]) < 2:
                 errs.append(f"{L} {i+1}번 장면({b['stage']})은 이름표 2개 필요")
         for k in ("title", "description"):
             if not isinstance(x.get(k), str) or not x[k].strip():

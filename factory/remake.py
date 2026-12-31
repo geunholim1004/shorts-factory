@@ -7,7 +7,7 @@
 회차·날짜·pipeline 은 처음 상신한 값을 그대로 쓴다. 승인함(Apps Script)은 같은 이름의 옛 파일을
 새 파일로 바꾸므로, 다시 올리면 옛 상신이 취소되고 새 상신만 남는다. 승인과 업로드는 하지 않는다.
 """
-import base64, json, re, sys, tempfile
+import base64, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 import make
@@ -59,6 +59,7 @@ def build(paths):
         film_all(s, s["episode"], make.SERIES["series"], work, target, make.studio_tts(work), make.duration, make.log)
         langs = {}
         for L in make.LANGS:
+            keep_voice(work, L, make.OUT / f"{base}_{L}_voice")
             x = s["langs"][L]
             ok, info = make.check_video(target(L))
             make.log(f"{L}: {info} {'OK' if ok else '점검 실패'}")
@@ -73,6 +74,13 @@ def build(paths):
             "pipeline": s["pipeline"], "topic": s["topic"] + " (수정본)", "episode": s["episode"], "date": s["date"], "model": s.get("by"),
             "analogy": s.get("analogy"), "format": s["format"], "score": s.get("score"), "facts": s["facts"], "sources": s["sources"],
             "notes": list(make.notes), "langs": langs})
+
+
+def keep_voice(work, L, dst):
+    """점검용 음성과 장면 길이. 영상 파일을 못 받는 곳에서도 소리까지 똑같이 다시 만들어 볼 수 있다."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / f"voice_{L}.wav"), "-b:a", "128k", f"{dst}.mp3"], check=True)
+    n = len(list(work.glob(f"f_{L}_*.wav")))
+    write(Path(f"{dst}.json"), [make.duration(work / f"f_{L}_{i}.wav") for i in range(n)])
 
 
 def write(path, data):

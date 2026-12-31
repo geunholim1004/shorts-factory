@@ -17,6 +17,7 @@ Gemini 기획 → ChatGPT 심사(열쇠 없으면 Gemini) → 고쳐 쓰기 ─�
 | `formats.json` | 형식 6종(색·모자·음악 빠르기) | 한 칸 복사해 새 형식 추가 |
 | `catalog.json` + `web/stages.js` | 움직이는 장면 15종 | 함수 1개 + 설명 1줄(+ `sound.py` 효과음 1개) |
 | `web/cast.js` | 캐릭터와 표정·모자 | |
+| `web3d/look.js` + `catalog3d.json` | 새 3D 화면(주인공 나노, 장면 5종). 스토리보드에 `"look": "nano3d"` 를 적은 편만 사용 | 색·재료·장면은 look.js |
 | `director.py` | 기획·심사·고쳐 쓰기 | |
 | `inbox.py` | 다른 AI가 만든 스토리보드 받기 | |
 | `voice.py` / `sound.py` / `render.py` | 음성 / 음악 / 촬영 | |
@@ -37,4 +38,4 @@ Gemini 기획 → ChatGPT 심사(열쇠 없으면 Gemini) → 고쳐 쓰기 ─�
 - 수동 실행: Actions → shorts-daily → Run workflow (dry_run=1 전송 없이 시험, studio=0 예전 방식, no_inbox=1 AI가 새로 기획)
 - 필수: `GEMINI_API_KEY`, `HUB_WEBAPP_URL`, `HUB_SECRET` / 선택(유료): `OPENAI_API_KEY`
 
-공개 자료만 사용. 회사 내부 자료·고객명·미공개 사양 금지. 글꼴: Jua, Baloo 2 (OFL).
+공개 자료만 사용. 회사 내부 자료·고객명·미공개 사양 금지. 글꼴: Jua, Baloo 2, Pretendard, Poppins (OFL). 3D: three.js (MIT).

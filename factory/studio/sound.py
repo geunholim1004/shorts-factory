@@ -27,7 +27,9 @@ def _noise(sec, d, smooth=1):
     n = int(sec * SR); return np.convolve(rng.standard_normal(n), np.ones(smooth) / smooth, "same") * _env(n, d)
 
 
-FX = {"phone": lambda: _sweep(260, 780, .25, .12), "switches": lambda: np.concatenate([np.pad(_noise(.03, .006), (0, 2600)) for _ in range(9)]),
+FX = {"measure": lambda: np.concatenate([_sweep(300, 900, .8, .6) * .4, np.pad(_noise(.05, .01), (0, 9000)), _tone(196, .35, .16), _tone(147, .5, .25)]),
+      "pitch": lambda: _sweep(180, 1700, .7, .5) * .6, "steps": lambda: np.concatenate([np.zeros(int(.65 * SR))] + [np.pad(_sweep(320 + 160 * i, 760 + 260 * i, .16, .08), (0, int(.39 * SR))) for i in range(2)]),
+      "phone": lambda: _sweep(260, 780, .25, .12), "switches": lambda: np.concatenate([np.pad(_noise(.03, .006), (0, 2600)) for _ in range(9)]),
       "heat": lambda: _noise(1.0, .5, 5) * .7, "traffic": lambda: _sweep(1500, 420, .5, .28) * .5, "buckets": lambda: _sweep(420, 1100, .13, .06),
       "refresh": lambda: np.concatenate([np.pad(_sweep(500 + 120 * i, 900 + 160 * i, .16, .08), (0, 4000)) for i in range(4)]) * .7,
       "stack": lambda: np.concatenate([np.pad(_sweep(170, 60, .15, .05), (0, 5000)) for _ in range(6)]), "versus": lambda: _tone(880, .5, .3),

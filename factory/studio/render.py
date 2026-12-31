@@ -3,14 +3,16 @@ import base64, subprocess
 from contextlib import contextmanager
 from .schema import HERE, FORMATS
 FPS = 30
+LOOKS = {"city": "web/index.html", "nano3d": "web3d/index.html"}   # 스토리보드의 "look" 값
 
 
 @contextmanager
-def studio():
+def studio(look="city"):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         last = None
-        for kw in ({"channel": "chrome"}, {}):
+        gl = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] if look == "nano3d" else []
+        for kw in ({"channel": "chrome", "args": gl}, {"args": gl}):
             try:
                 br = p.chromium.launch(**kw); break
             except Exception as e:  # noqa
@@ -18,7 +20,7 @@ def studio():
         else:
             raise last
         page = br.new_page(viewport={"width": 1080, "height": 1920})
-        page.goto((HERE / "web/index.html").as_uri())
+        page.goto((HERE / LOOKS[look]).as_uri())
         try:
             yield page
         finally:

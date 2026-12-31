@@ -59,7 +59,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.build != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     strategy:
       fail-fast: false      # 한 편이 실패해도 나머지는 끝까지 만든다
       matrix:
