@@ -111,13 +111,13 @@ const BUILD={
    over(t,L){const a=eo(seg(t,2.05,2.4)),b=eo(seg(t,2.35,2.7));arrow(L[3],250,840,a,1);arrow(L[4],250,960,b,-1)}}},
  // 5. 이름표 대신 실제 속도와 배터리
  phone(){const metal=mat('#2a2e3a',.3,.8),p=new T3.Group(),sc=panel(2.28,4.38,820);p.add(plate(2.36,4.46,.38,.16,metal));const gl=plate(2.26,4.36,.34,.01,mat('#0c0f1a',.12,.1));gl.position.z=.17;p.add(gl);sc.position.z=.232;p.add(sc);const g=group(p);
-  return {g,bg:['#fbf7ee','#e9dfcb'],ink:INK,hi:COBALT,up(t,d){const L=this.L,s=spring(t*1.1);p.position.set(.62,2.42-(1-s)*2.5,0);p.rotation.set(-.04,lerp(-.75,-.24,eo(t/1.2))+sin(t*.9)*.03,.03);
+  return {g,bg:['#fbf7ee','#e9dfcb'],ink:INK,hi:COBALT,up(t,d){const L=this.L,s=spring(t*1.1);p.position.set(.7,2.42-(1-s)*2.5,0);p.rotation.set(-.04,lerp(-.75,-.24,eo(t/1.2))+sin(t*.9)*.03,.03);
     const v=eo(seg(t,.45,1.7)),q=eo(seg(t,.8,2.1));
     sc.draw((x,w,h)=>{const card=(y,hh)=>{x.fillStyle='#1b2136';x.beginPath();x.roundRect(50,y,w-100,hh,70);x.fill()};x.lineCap='round';card(150,690);card(890,540);x.fillStyle='#05070d';x.beginPath();x.roundRect(w/2-110,46,220,54,27);x.fill();
       const cx=w/2,cy=520,r=235,a0=PI*.8,a1=PI*2.2;x.lineWidth=54;x.strokeStyle='#323b5c';x.beginPath();x.arc(cx,cy,r,a0,a1);x.stroke();x.strokeStyle='#6f8dff';x.beginPath();x.arc(cx,cy,r,a0,lerp(a0,a1,.04+.82*v));x.stroke();
       const an=lerp(a0,a1,.04+.82*v+(v>.99?sin(t*8)*.006:0));x.strokeStyle='#fff';x.lineWidth=22;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+cos(an)*160,cy+sin(an)*160);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,30,0,PI*2);x.fill();words(x,L[1],cx,740,92,'#fff',560);
       x.strokeStyle='#fff';x.lineWidth=16;x.beginPath();x.roundRect(170,985,440,190,50);x.stroke();x.fillStyle='#fff';x.beginPath();x.roundRect(628,1040,28,80,14);x.fill();x.fillStyle=LIME;x.beginPath();x.roundRect(196,1011,max(60,388*(.12+.8*q)),138,30);x.fill();words(x,L[2],cx,1310,92,'#fff',620)});
-    place(-1.05,0,1.6,.82,.3);nano.pose(t,{mood:t>1.9?'wink':'happy',look:t>1.9?0:.5,hands:t>1.2?[-1.3,.95,1.55,2.0+sin(t*8)*.1]:[-1.3,.95,1.5,1.5],rr:t>1.2?sin(t*8)*.25-.2:-.6});
+    place(-1.05,0,1.6,.82,.3);nano.pose(t,{mood:t>1.9?'wink':'happy',look:t>1.9?0:.5,hands:[-1.28,lerp(.95,2.15,eo(seg(t,1,1.4)))+(t>1.2?sin(t*8)*.1:0),1.36,.8],lr:t>1.2?sin(t*8)*.25:0});
     look(lerp(1.2,0,eio(t/d)),2.9,15.6,0,2.45,0)},
    over(t,L){pill(L[0],620,1530,seg(t,1.5,1.9),INK,CREAM,60);secret(t)}}}};
 
