@@ -1,0 +1,184 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "look": "nano3d",
+ "date": "2026-12-31",
+ "pipeline": "auto-20261231",
+ "episode": 17,
+ "topic": "모래가 어떻게 스마트폰 칩이 될까",
+ "format": "race",
+ "analogy": "석영이 전기로와 정제를 거쳐 실리콘 기둥이 되고, 얇게 썰려 칩의 바탕이 된다",
+ "facts": [
+  "실리콘은 불순물이 적은 석영·규암에서 얻는다(MKS)",
+  "석영과 탄소를 전기 아크로에서 반응시켜 순도 약 98%의 실리콘을 만든다(MKS)",
+  "이후 가스로 바꿔 증류하는 별도 정제로 불순물을 10억분의 몇 수준까지 줄인다(MKS)",
+  "녹인 실리콘에서 단결정 기둥을 천천히 끌어올려 얇게 썰면 웨이퍼가 된다(MKS)"
+ ],
+ "sources": [
+  {
+   "title": "Silicon Wafer Production (MKS)",
+   "url": "https://www.mks.com/n/silicon-wafer-production"
+  },
+  {
+   "title": "Semiconductor device fabrication (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "sand",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "furnace",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "purify",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "ingot",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "litho",
+   "params": {
+    "chip": 1
+   },
+   "mood": "happy"
+  }
+ ],
+ "langs": {
+  "KO": {
+   "title": "돌멩이가 스마트폰 칩이 되기까지",
+   "description": "칩의 재료 실리콘은 모래에도 많은 석영에서 나와요. 전기로, 정제, 기둥 만들기, 썰기를 거쳐 칩이 되죠.",
+   "tags": [
+    "반도체",
+    "실리콘",
+    "웨이퍼",
+    "스마트폰",
+    "과학상식"
+   ],
+   "lines": [
+    "폰 속 칩의 시작은 돌이에요. 모래에도 많은 석영이죠.",
+    "탄소와 함께 뜨거운 전기로에 넣으면, 산소가 빠지고 실리콘이 남아요.",
+    "아직은 불순물이 많아요. 그래서 거의 완벽하게 순수해질 때까지 정제하죠.",
+    "다시 녹여 커다란 기둥으로 키우고, 얇게 썰면 웨이퍼!",
+    "그 위에 빛으로 회로를 찍으면, 돌멩이가 폰의 두뇌가 돼요."
+   ],
+   "captions": [
+    "칩의 시작은 돌멩이",
+    "산소는 빼고 실리콘만",
+    "불순물은 전부 탈락!",
+    "키우고, 얇게 썬다",
+    "돌멩이가 두뇌로!"
+   ],
+   "labels": [
+    [
+     "실리콘 + 산소"
+    ],
+    [
+     "전기로"
+    ],
+    [
+     "불순물 골라내기"
+    ],
+    [
+     "실리콘 기둥 → 웨이퍼"
+    ],
+    [
+     "칩 완성"
+    ]
+   ]
+  },
+  "EN": {
+   "title": "How A Rock Becomes A Phone Chip",
+   "description": "Chip silicon starts as quartz, the mineral found in most sand. An electric furnace, purification, crystal growing and slicing turn it into wafers.",
+   "tags": [
+    "semiconductor",
+    "silicon",
+    "wafer",
+    "smartphone",
+    "science"
+   ],
+   "lines": [
+    "Your phone's chip starts as a rock: quartz, the same mineral found in most sand.",
+    "Heat it with carbon in an electric furnace. The oxygen leaves, and silicon stays.",
+    "It's still dirty, so it gets purified until it's almost perfect.",
+    "Melt it, grow one giant crystal, and slice it thin. Those are wafers!",
+    "Print circuits on top with light, and a rock becomes a brain."
+   ],
+   "captions": [
+    "It starts as a ROCK",
+    "Oxygen OUT, silicon stays",
+    "Impurities? ELIMINATED",
+    "Grow it. SLICE it thin.",
+    "From rock to BRAIN"
+   ],
+   "labels": [
+    [
+     "Silicon + oxygen"
+    ],
+    [
+     "Electric furnace"
+    ],
+    [
+     "Removing impurities"
+    ],
+    [
+     "Crystal to wafer"
+    ],
+    [
+     "A chip is born"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "पत्थर से फ़ोन की चिप कैसे बनती है",
+   "description": "चिप का सिलिकॉन क्वार्ट्ज़ से आता है, जो रेत में भी खूब मिलता है। भट्टी, शुद्धिकरण और पतली कटाई के बाद वह वेफ़र बनता है।",
+   "tags": [
+    "semiconductor",
+    "silicon",
+    "wafer",
+    "smartphone",
+    "science"
+   ],
+   "lines": [
+    "आपके फ़ोन की चिप एक पत्थर से शुरू होती है: क्वार्ट्ज़, जो रेत में भी खूब मिलता है।",
+    "कार्बन के साथ इसे भट्टी में गरम करो। ऑक्सीजन निकल जाती है, सिलिकॉन बचता है।",
+    "फिर इसकी अशुद्धियाँ हटाई जाती हैं, लगभग पूरी तरह।",
+    "फिर पिघलाकर बड़ा क्रिस्टल बनाओ, और पतला काटो। यही वेफ़र है!",
+    "उस पर रोशनी से सर्किट छापो, और पत्थर बन जाता है फ़ोन का दिमाग!"
+   ],
+   "captions": [
+    "शुरुआत एक पत्थर से",
+    "ऑक्सीजन बाहर",
+    "अशुद्धियाँ सब बाहर!",
+    "क्रिस्टल, फिर पतली कटाई",
+    "पत्थर से दिमाग तक!"
+   ],
+   "labels": [
+    [
+     "सिलिकॉन + ऑक्सीजन"
+    ],
+    [
+     "इलेक्ट्रिक भट्टी"
+    ],
+    [
+     "अशुद्धियाँ बाहर"
+    ],
+    [
+     "क्रिस्टल से वेफ़र"
+    ],
+    [
+     "चिप तैयार"
+    ]
+   ]
+  }
+ }
+}

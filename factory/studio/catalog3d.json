@@ -23,5 +23,318 @@
   "desc": "폰 화면의 속도계와 배터리. 마지막 장면용. 이름표: 마무리 말, 속도, 배터리",
   "params": {},
   "labels": 3
+ },
+ "cups": {
+  "desc": "DRAM 셀 = 물컵 9개. leak=새는 정도, sweeps=한 줄씩 다시 채우는 횟수(0이면 안 채움), heat=뜨거움",
+  "params": {
+   "leak": [
+    0,
+    1,
+    0.7
+   ],
+   "sweeps": [
+    0,
+    5,
+    0
+   ],
+   "heat": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "switches": {
+  "desc": "스위치 12개가 깜빡임. speed0→speed1(0이면 멈춤), heat=열, chain=1이면 앞 스위치가 다음 스위치를 켬",
+  "params": {
+   "speed0": [
+    0,
+    1,
+    0.5
+   ],
+   "speed1": [
+    0,
+    1,
+    0.8
+   ],
+   "heat": [
+    0,
+    1,
+    0
+   ],
+   "chain": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "fet": {
+  "desc": "트랜지스터 문이 열리고 닫힘. cycles=횟수(2 이상이면 1과 0 표시), gather=1이면 전자가 모여 길이 되는 모습",
+  "params": {
+   "cycles": [
+    1,
+    4,
+    1
+   ],
+   "gather": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "trap": {
+  "desc": "전자를 막힌 방에 가둠(비휘발성). leak=1이면 조금씩 샘, off=1이면 플러그를 뽑아도 그대로",
+  "params": {
+   "leak": [
+    0,
+    1,
+    0
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "road": {
+  "desc": "데이터 도로. lanes=차로 수(대역폭), speed0→speed1",
+  "params": {
+   "lanes": [
+    1,
+    6,
+    3
+   ],
+   "speed0": [
+    0,
+    1,
+    0.8
+   ],
+   "speed1": [
+    0,
+    1,
+    0.8
+   ]
+  },
+  "labels": 1
+ },
+ "stack": {
+  "desc": "메모리 층이 쌓이고 금색 기둥이 이음(HBM)",
+  "params": {
+   "layers": [
+    2,
+    12,
+    8
+   ]
+  },
+  "labels": 1
+ },
+ "race": {
+  "desc": "두 기둥의 대결. a가 주인공. 느낌용이지 정확한 배수가 아님. 이름표 2개",
+  "params": {
+   "a": [
+    0.1,
+    1,
+    0.95
+   ],
+   "b": [
+    0.1,
+    1,
+    0.3
+   ]
+  },
+  "labels": 2
+ },
+ "fetch": {
+  "desc": "두 곳을 오가며 데이터 상자를 나름. distance=먼 정도, trips=횟수. 이름표: 가까운 곳, 먼 곳",
+  "params": {
+   "distance": [
+    0,
+    1,
+    0.8
+   ],
+   "trips": [
+    1,
+    4,
+    2
+   ]
+  },
+  "labels": 2
+ },
+ "heat": {
+  "desc": "칩이 달아오르고 온도계가 오름",
+  "params": {
+   "from": [
+    0,
+    1,
+    0.1
+   ],
+   "to": [
+    0,
+    1,
+    1
+   ]
+  },
+  "labels": 1
+ },
+ "hotphone": {
+  "desc": "햇볕 아래 뜨거워져 버벅이는 폰",
+  "params": {},
+  "labels": 1
+ },
+ "storephone": {
+  "desc": "저장공간은 비었는데 앱이 튕기는 폰. 이름표: 저장공간, 앱",
+  "params": {},
+  "labels": 2
+ },
+ "pixels": {
+  "desc": "화면의 점들이 한꺼번에 칠해짐",
+  "params": {},
+  "labels": 1
+ },
+ "desk": {
+  "desc": "책상(RAM) 위에 창이 쌓임. items=개수, clear=남길 개수(0이면 치우지 않음)",
+  "params": {
+   "items": [
+    3,
+    12,
+    9
+   ],
+   "clear": [
+    0,
+    6,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "car": {
+  "desc": "자동차 계기판. on=0이면 시동이 꺼지고 주행거리만 남음",
+  "params": {
+   "on": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "laptop": {
+  "desc": "노트북 속 납땜 RAM. mode 1이면 칩이 하나씩 납땜됨",
+  "params": {
+   "mode": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "slot": {
+  "desc": "RAM을 슬롯에 꽂음. fit=0 안 맞음(X), 1 맞음(체크)",
+  "params": {
+   "fit": [
+    0,
+    1,
+    1
+   ]
+  },
+  "labels": 1
+ },
+ "disk": {
+  "desc": "하드디스크 원판과 팔. wait=1이면 원판이 돌아오길 기다림",
+  "params": {
+   "wait": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "crew": {
+  "desc": "요리사 나노들. count=인원(많으면 떼로 동시에)",
+  "params": {
+   "count": [
+    1,
+    20,
+    3
+   ]
+  },
+  "labels": 1
+ },
+ "usb": {
+  "desc": "뽑아도 사진이 남는 USB. copy=1이면 사진을 하나 더 복사",
+  "params": {
+   "copy": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "litho": {
+  "desc": "빛으로 웨이퍼에 회로를 찍음. dust=1 먼지가 회로를 끊음, chip=1 칩이 떠오름",
+  "params": {
+   "dust": [
+    0,
+    1,
+    0
+   ],
+   "chip": [
+    0,
+    1,
+    0
+   ]
+  },
+  "labels": 1
+ },
+ "rooms": {
+  "desc": "먼지 많은 방과 깨끗한 방 비교. 이름표: 바깥, 클린룸",
+  "params": {},
+  "labels": 2
+ },
+ "airflow": {
+  "desc": "천장에서 바닥으로 부는 바람이 먼지를 쓸어냄",
+  "params": {},
+  "labels": 1
+ },
+ "sand": {
+  "desc": "모래 더미와 석영 결정",
+  "params": {},
+  "labels": 1
+ },
+ "furnace": {
+  "desc": "전기로에서 석영과 탄소가 실리콘이 됨",
+  "params": {},
+  "labels": 1
+ },
+ "purify": {
+  "desc": "빨간 불순물 알갱이를 골라냄",
+  "params": {},
+  "labels": 1
+ },
+ "ingot": {
+  "desc": "실리콘 기둥이 자라고 얇게 썰려 웨이퍼가 됨",
+  "params": {},
+  "labels": 1
+ },
+ "hero": {
+  "desc": "마지막 장면. prop 0 시상대, 1 그늘(파라솔), 2 방진복, 3 돋보기, 4 데이터 상자",
+  "params": {
+   "prop": [
+    0,
+    4,
+    0
+   ]
+  },
+  "labels": 1
  }
 }

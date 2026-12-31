@@ -1,0 +1,199 @@
+{
+ "by": "Claude",
+ "round": 3,
+ "look": "nano3d",
+ "date": "2026-12-26",
+ "pipeline": "auto-20261226",
+ "episode": 13,
+ "topic": "칩 하나에 트랜지스터가 몇 개나 들어갈까",
+ "format": "race",
+ "analogy": "스위치 수와 세계 인구의 달리기 시합. 1초에 하나씩 세면 300년이 넘는다",
+ "facts": [
+  "2020년 이후 고급 스마트폰 칩의 트랜지스터는 대부분 100억 개가 넘는다(애플 A14 118억, A17 Pro 190억). 세계 인구는 약 82억 명",
+  "100억 개를 1초에 하나씩 세면 약 317년(100억 ÷ 31,557,600초)",
+  "트랜지스터는 전기를 흘리거나 막아 1과 0을 나타내는 스위치다",
+  "노광은 빛으로 회로 무늬를 옮기는 공정이라 수많은 트랜지스터의 무늬를 한꺼번에 만든다(실제로는 여러 층을 되풀이)"
+ ],
+ "sources": [
+  {
+   "title": "Transistor count (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Transistor_count"
+  },
+  {
+   "title": "iPad Air with A14 Bionic (Apple Newsroom)",
+   "url": "https://www.apple.com/newsroom/2020/09/apple-unveils-all-new-ipad-air-with-a14-bionic-apples-most-advanced-chip/"
+  },
+  {
+   "title": "Photolithography (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Photolithography"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "race",
+   "params": {
+    "a": 0.95,
+    "b": 0.6
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "fet",
+   "params": {
+    "cycles": 3
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "switches",
+   "params": {
+    "speed0": 0.3,
+    "speed1": 0.7
+   },
+   "bg": "cream",
+   "mood": "scared"
+  },
+  {
+   "stage": "litho",
+   "params": {},
+   "mood": "wow"
+  },
+  {
+   "stage": "hero",
+   "params": {},
+   "bg": "sky",
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "KO": {
+   "title": "폰 칩 속 스위치, 세계 인구보다 많다",
+   "description": "요즘 고급 폰 칩에는 트랜지스터가 100억 개 넘게 들어가요. 1초에 하나씩 세면 300년이 넘죠. 그 많은 걸 빛으로 한꺼번에 찍어 만들어요.",
+   "tags": [
+    "반도체",
+    "트랜지스터",
+    "스마트폰",
+    "노광",
+    "과학상식"
+   ],
+   "lines": [
+    "고급 폰 칩 하나에 든 스위치가, 세계 인구보다 많아요!",
+    "바로 트랜지스터예요. 전기를 흘리고 막아 1과 0을 만들죠.",
+    "무려 100억 개 이상! 1초에 하나씩 세면 300년이 넘어요.",
+    "그 많은 걸 어떻게 만들까요? 빛으로 한꺼번에 찍어요.",
+    "지금 이 영상도 이런 스위치들이 보여 주는 거예요!"
+   ],
+   "captions": [
+    "스위치가 인구를 이겼다!",
+    "흘리면 1, 막으면 0",
+    "다 세려면 300년 넘게",
+    "빛으로 한꺼번에 찰칵",
+    "지금도 깜빡이는 중!"
+   ],
+   "labels": [
+    [
+     "폰 칩 스위치",
+     "세계 인구"
+    ],
+    [
+     "트랜지스터"
+    ],
+    [
+     "100억 개 이상"
+    ],
+    [
+     "빛으로 회로 찍기"
+    ],
+    [
+     "100억 개 넘게!"
+    ]
+   ]
+  },
+  "EN": {
+   "title": "Your Phone Chip Beats Earth's Population",
+   "description": "A modern high-end phone chip holds over 10 billion transistors. Count one per second and you'd need 300+ years. Light prints their patterns all together.",
+   "tags": [
+    "semiconductor",
+    "transistor",
+    "smartphone",
+    "lithography",
+    "science"
+   ],
+   "lines": [
+    "One high-end phone chip has more switches than Earth has people!",
+    "Each switch is a transistor. Current flows or stops, making ones and zeros.",
+    "Over ten billion of them! Counting one per second takes over three hundred years.",
+    "So how do you build them all? Light prints their patterns together.",
+    "And right now, switches like these are showing you this video!"
+   ],
+   "captions": [
+    "Switches beat HUMANS",
+    "Flow is 1, block is 0",
+    "300+ YEARS to count",
+    "Printed with LIGHT",
+    "Flipping right NOW"
+   ],
+   "labels": [
+    [
+     "Phone switches",
+     "People on Earth"
+    ],
+    [
+     "Transistor"
+    ],
+    [
+     "Over 10 billion"
+    ],
+    [
+     "Printing with light"
+    ],
+    [
+     "Over 10 billion!"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "फ़ोन चिप में दुनिया की आबादी से ज़्यादा स्विच",
+   "description": "आज के महँगे फ़ोन की चिप में 10 अरब से ज़्यादा ट्रांजिस्टर होते हैं। हर सेकंड एक गिनें तो 300 साल से ज़्यादा लगेंगे। रोशनी इनके पैटर्न एक साथ छापती है।",
+   "tags": [
+    "semiconductor",
+    "transistor",
+    "smartphone",
+    "chip",
+    "science"
+   ],
+   "lines": [
+    "महँगे फ़ोन की एक चिप में, दुनिया की आबादी से ज़्यादा स्विच हैं!",
+    "ये स्विच ट्रांजिस्टर हैं। बिजली बही तो एक, रुकी तो ज़ीरो।",
+    "दस अरब से भी ज़्यादा! हर सेकंड एक गिनें, तो तीन सौ साल से ज़्यादा!",
+    "इतने सारे बनते कैसे हैं? रोशनी से पैटर्न एक साथ छपते हैं।",
+    "और अभी ऐसे ही स्विच चल-रुककर आपको ये वीडियो दिखा रहे हैं!"
+   ],
+   "captions": [
+    "स्विच जीते, इंसान हारे!",
+    "बही तो 1, रुकी तो 0",
+    "गिनने में 300+ साल",
+    "रोशनी से एक साथ छपाई",
+    "अभी भी चल रहे हैं!"
+   ],
+   "labels": [
+    [
+     "फ़ोन के स्विच",
+     "दुनिया के लोग"
+    ],
+    [
+     "ट्रांजिस्टर"
+    ],
+    [
+     "10 अरब से ज़्यादा"
+    ],
+    [
+     "रोशनी से छपाई"
+    ],
+    [
+     "10 अरब से ज़्यादा!"
+    ]
+   ]
+  }
+ }
+}

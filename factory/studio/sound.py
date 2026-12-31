@@ -37,6 +37,12 @@ FX = {"measure": lambda: np.concatenate([_sweep(300, 900, .8, .6) * .4, np.pad(_
       "bits": lambda: np.pad(_noise(.35, .09), (int(.7 * SR), 0)), "light": lambda: _sweep(1300, 1700, .9, .6) * .4, "puzzle": lambda: _sweep(300, 900, .2, .08),
       "punch": lambda: np.concatenate([_tone(f, .1, .12) for f in (523, 659, 784)] + [_tone(1047, .7, .35)])}
 
+# 3D 장면의 효과음. 비슷한 옛 장면의 소리를 함께 쓴다
+FX |= {new: FX[old] for new, old in {
+    "cups": "buckets", "fet": "gate", "trap": "gate", "road": "traffic", "race": "versus", "hotphone": "heat", "storephone": "phone", "pixels": "switches",
+    "desk": "stack", "car": "phone", "laptop": "stack", "slot": "puzzle", "disk": "fetch", "crew": "fetch", "usb": "puzzle", "litho": "light", "rooms": "scale",
+    "airflow": "heat", "sand": "scale", "furnace": "heat", "purify": "puzzle", "ingot": "scale", "hero": "punch"}.items()}
+
 
 def make(show, fmt, path):
     total, bpm = show["total"], fmt["bpm"]

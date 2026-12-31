@@ -1,0 +1,193 @@
+{
+ "by": "Claude",
+ "round": 2,
+ "look": "nano3d",
+ "date": "2026-12-30",
+ "pipeline": "auto-20261230",
+ "episode": 16,
+ "topic": "반도체는 왜 먼지 하나 없는 클린룸에서 만들까",
+ "format": "kitchen",
+ "analogy": "먼지 한 톨이 빛을 가리면 회로가 끊긴다. 그래서 바람으로 먼지를 쓸어내고 사람을 감싼다",
+ "facts": [
+  "ISO 5등급 클린룸은 일반 도시 환경보다 약 1만 배 깨끗하다(imec)",
+  "먼지·머리카락·피부 조각이 묻으면 칩에 결함이 생긴다(imec)",
+  "거른 공기가 천장에서 바닥으로 흐르며 입자를 쓸어낸다(imec)"
+ ],
+ "sources": [
+  {
+   "title": "The cleanroom (imec)",
+   "url": "https://www.imec-int.com/en/semiconductor-education-and-workforce-development/microchips/how-are-microchips-made/cleanroom"
+  },
+  {
+   "title": "Cleanroom (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Cleanroom"
+  },
+  {
+   "title": "Photolithography (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Photolithography"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "rooms",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "litho",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "litho",
+   "params": {
+    "dust": 1
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "airflow",
+   "params": {},
+   "mood": "happy"
+  },
+  {
+   "stage": "hero",
+   "params": {
+    "prop": 2
+   },
+   "bg": "mint",
+   "mood": "happy"
+  }
+ ],
+ "langs": {
+  "KO": {
+   "title": "반도체 공장은 왜 먼지 한 톨도 못 들어올까",
+   "description": "칩은 도시 공기보다 만 배쯤 깨끗한 클린룸에서 만들어요. 먼지 한 톨이 빛을 가리면 회로가 끊길 수 있거든요.",
+   "tags": [
+    "반도체",
+    "클린룸",
+    "먼지",
+    "스마트폰",
+    "과학상식"
+   ],
+   "lines": [
+    "폰 속 칩은, 도시 공기보다 만 배쯤 깨끗한 방에서 태어나요.",
+    "웨이퍼에 빛을 쏴서, 아주 가느다란 회로를 찍거든요.",
+    "이때 먼지 한 톨이 앉으면? 빛이 가려져 회로가 끊길 수 있어요.",
+    "그래서 거른 바람을 천장에서 바닥으로 계속 불어, 먼지를 쓸어 내요.",
+    "사람도 온몸을 꽁꽁 감싸요. 여기선 우리가 제일 더럽거든요!"
+   ],
+   "captions": [
+    "만 배쯤 깨끗한 방",
+    "빛으로 회로를 찍는다",
+    "먼지 한 톨에 회로가 뚝",
+    "바람으로 먼지를 쓸어 낸다",
+    "제일 더러운 건 사람!"
+   ],
+   "labels": [
+    [
+     "도시 공기",
+     "클린룸"
+    ],
+    [
+     "빛으로 회로 찍기"
+    ],
+    [
+     "끊긴 회로"
+    ],
+    [
+     "거른 바람"
+    ],
+    [
+     "더러운 건 우리!"
+    ]
+   ]
+  },
+  "EN": {
+   "title": "Why One Speck Of Dust Can Kill A Chip",
+   "description": "Chips are made in cleanrooms about 10,000 times cleaner than typical city air, because one speck of dust can block the light that prints the circuits.",
+   "tags": [
+    "semiconductor",
+    "cleanroom",
+    "chip",
+    "smartphone",
+    "science"
+   ],
+   "lines": [
+    "Your phone's chip was born in a room about ten thousand times cleaner than city air.",
+    "There, light prints incredibly thin circuits onto a wafer.",
+    "But if one speck of dust lands, it blocks the light, and the lines can break.",
+    "So filtered air keeps flowing from ceiling to floor, sweeping dust away.",
+    "People get wrapped up too. In here, we are the dirty ones!"
+   ],
+   "captions": [
+    "10,000x CLEANER than city air",
+    "Circuits printed with LIGHT",
+    "One speck can BREAK it",
+    "Air SWEEPS the dust away",
+    "The dirtiest thing? PEOPLE"
+   ],
+   "labels": [
+    [
+     "City air",
+     "Cleanroom"
+    ],
+    [
+     "Printing with light"
+    ],
+    [
+     "Broken lines"
+    ],
+    [
+     "Filtered air"
+    ],
+    [
+     "We are the dirty ones"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "धूल का एक कण चिप कैसे बिगाड़ देता है",
+   "description": "चिप ऐसे क्लीनरूम में बनती है जो शहर की हवा से करीब दस हज़ार गुना साफ़ होता है। धूल का एक कण भी सर्किट तोड़ सकता है।",
+   "tags": [
+    "semiconductor",
+    "cleanroom",
+    "chip",
+    "smartphone",
+    "science"
+   ],
+   "lines": [
+    "आपके फ़ोन की चिप, शहर की हवा से करीब दस हज़ार गुना साफ़ कमरे में बनती है।",
+    "वहाँ रोशनी से वेफ़र पर बेहद पतले सर्किट छापे जाते हैं।",
+    "धूल का एक कण भी गिरे, तो रोशनी रुक जाती है और सर्किट टूट सकता है।",
+    "इसलिए छनी हुई हवा छत से फ़र्श तक बहती है, और धूल को बहा ले जाती है।",
+    "लोग भी पूरे ढके रहते हैं। यहाँ सबसे गंदे तो हम ही हैं!"
+   ],
+   "captions": [
+    "10,000 गुना साफ़ कमरा",
+    "रोशनी से छपते सर्किट",
+    "एक कण, और सर्किट टूटा",
+    "हवा धूल को बहा देती है",
+    "सबसे गंदे? हम इंसान!"
+   ],
+   "labels": [
+    [
+     "शहर की हवा",
+     "क्लीनरूम"
+    ],
+    [
+     "रोशनी से छपाई"
+    ],
+    [
+     "टूटी लाइनें"
+    ],
+    [
+     "छनी हुई हवा"
+    ],
+    [
+     "गंदे तो हम हैं!"
+    ]
+   ]
+  }
+ }
+}

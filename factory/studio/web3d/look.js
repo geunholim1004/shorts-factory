@@ -5,7 +5,7 @@ const clamp=(v,a=0,b=1)=>max(a,min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>cl
 const eo=t=>1-Math.pow(1-clamp(t),4),eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 const spring=t=>t<=0?0:1-Math.exp(-6.5*t)*cos(11*t);           // 부드럽게 튀어 멈춤
 const out=document.getElementById('c'),C=out.getContext('2d',{alpha:false});
-let S,R,cam,scene,nano,key,floorM,SC={};
+let S,R,cam,scene,nano,key,floorM,SC=[];
 const font=(s,L=S.lang)=>L==='HI'?`700 ${s}px Pop,Pre`:`800 ${s}px Pre`;
 
 /* ---------- 재료 ---------- */
@@ -23,13 +23,13 @@ function panel(w,h,px,lit){const c=document.createElement('canvas');c.width=px;c
 function words(x,s,cx,cy,size,col,mx){x.font=font(size);const w=x.measureText(s).width;if(mx&&w>mx)x.font=font(size*mx/w);x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;x.fillText(s,cx,cy+size*.04)}
 
 /* ---------- 주인공 나노: 칩 몸통, 검은 유리 얼굴, 금색 핀 ---------- */
-function makeNano(){
-  const body=new T3.MeshPhysicalMaterial({color:COBALT,roughness:.38,clearcoat:.7,clearcoatRoughness:.22}),gold=mat(GOLD,.26,1),glass=mat('#090b12',.09,.2),soft=mat(CREAM,.5);
+function makeNano(col=COBALT,name='3nm'){
+  const body=new T3.MeshPhysicalMaterial({color:col,roughness:.38,clearcoat:.7,clearcoatRoughness:.22}),gold=mat(GOLD,.26,1),glass=mat('#090b12',.09,.2),soft=mat(CREAM,.5);
   const g=new T3.Group(),b=new T3.Group();g.add(b);
   b.add(rbox(2.05,2.0,1.35,.52,body));
   const visor=plate(1.56,.98,.4,.12,glass);visor.position.set(0,.24,.6);b.add(visor);
   const face=panel(1.56,.98,640);face.position.set(0,.24,.768);b.add(face);
-  const tag=panel(.9,.34,360);tag.position.set(0,-.6,.682);tag.draw((x,w,h)=>words(x,'3nm',w/2,h/2,h*.92,CREAM));b.add(tag);
+  const tag=panel(.9,.34,360);tag.position.set(0,-.6,.682);b.add(tag);g.badge=n=>tag.draw((x,w,h)=>n&&words(x,n,w/2,h/2,h*.92,CREAM,w*.96));g.badge(name);
   for(const k of [-1,1])for(let i=0;i<3;i++)b.add(rbox(.3,.15,.34,.06,gold,k*1.09,.42-i*.36,0));
   const hand=k=>{const h=group(ball(.235,soft));const th=ball(.095,soft,-k*.2,.03,.1);h.add(th);h.children[0].scale.set(.92,1.08,.8);g.add(h);return h};
   const hl=hand(-1),hr=hand(1),fl=rbox(.56,.3,.74,.15,soft,-.46,.15,.08),fr=rbox(.56,.3,.74,.15,soft,.46,.15,.08);g.add(fl,fr);
@@ -39,7 +39,7 @@ function makeNano(){
     const H4=o.hands||[-1.42,.95,1.42,.95];hl.position.set(H4[0],H4[1]+sin(t*2.6+.6)*.035,.42);hr.position.set(H4[2],H4[3]+sin(t*2.6+1.4)*.035,.42);
     hl.rotation.z=o.lr||0;hr.rotation.z=o.rr||0;fl.rotation.x=fr.rotation.x=hop*.5;fl.position.y=fr.position.y=.15-hop*.06;
     face.draw((x,w,h)=>drawFace(x,w,h,t,o))};
-  return g}
+  g.body=b;return g}
 function drawFace(x,w,h,t,o){const m=o.mood||'happy',lx=(o.look||0)*46,ly=(o.lookY||0)*30,cy=h*.45+ly,blink=(t%2.9)<.11&&m!=='wow'?.08:1;x.lineCap='round';x.lineJoin='round';
   x.fillStyle=x.strokeStyle='#fdf6e6';x.shadowColor='#9db4ff';x.shadowBlur=26;
   for(const k of [-1,1]){const ex=w/2+k*118+lx;x.lineWidth=26;
@@ -53,6 +53,8 @@ function drawFace(x,w,h,t,o){const m=o.mood||'happy',lx=(o.look||0)*46,ly=(o.loo
   x.shadowBlur=0}
 
 /* ---------- 장면 ---------- */
+let TH={};
+const THEMES={cream:{bg:['#fbf7ee','#e9dfcb'],ink:INK,hi:CORAL,dark:0},sand:{bg:['#fbe9c9','#efc98c'],ink:INK,hi:'#d8401f',dark:0},sky:{bg:['#e6edff','#b9ccfb'],ink:INK,hi:COBALT,dark:0},mint:{bg:['#e6f7ec','#a9dfc2'],ink:INK,hi:'#07804f',dark:0},blush:{bg:['#ffece5','#ffc2ae'],ink:INK,hi:'#d8401f',dark:0},dark:{bg:['#0d1020','#1b2242'],ink:CREAM,hi:LIME,dark:1}};
 const V=(x,y,z)=>new T3.Vector3(x,y,z);
 const place=(x,y,z,s,ry=0)=>{nano.position.set(x,y,z);nano.scale.setScalar(s);nano.rotation.set(0,ry,0)};
 const look=(x,y,z,tx,ty,tz)=>{cam.position.set(x,y,z);cam.lookAt(tx,ty,tz)};
@@ -119,7 +121,7 @@ const BUILD={
       x.strokeStyle='#fff';x.lineWidth=16;x.beginPath();x.roundRect(170,985,440,190,50);x.stroke();x.fillStyle='#fff';x.beginPath();x.roundRect(628,1040,28,80,14);x.fill();x.fillStyle=LIME;x.beginPath();x.roundRect(196,1011,max(60,388*(.12+.8*q)),138,30);x.fill();words(x,L[2],cx,1310,92,'#fff',620)});
     place(-1.05,0,1.6,.82,.3);nano.pose(t,{mood:t>1.9?'wink':'happy',look:t>1.9?0:.5,hands:[-1.28,lerp(.95,2.15,eo(seg(t,1,1.4)))+(t>1.2?sin(t*8)*.1:0),1.36,.8],lr:t>1.2?sin(t*8)*.25:0});
     look(lerp(1.2,0,eio(t/d)),2.9,15.6,0,2.45,0)},
-   over(t,L){pill(L[0],620,1530,seg(t,1.5,1.9),INK,CREAM,60);secret(t)}}}};
+   over(t,L){pill(L[0],620,1530,seg(t,1.5,1.9),INK,CREAM,60)}}}};
 
 /* ---------- 글자와 치수선 (또렷하게 2D로 겹쳐 그림) ---------- */
 function proj(v){const q=v.clone().project(cam);return {x:(q.x+1)*W/2,y:(1-q.y)*H/2}}
@@ -137,9 +139,10 @@ function wrap(s,size,mx){C.font=font(size);const o=[];let l='';for(const w of s.
 // 자막: *별표* 로 감싼 말이 강조색
 function caption(s,t,sc){const mark=s.includes('*'),raw=s.replace(/\*/g,'');let size=S.lang==='HI'?112:124,ls;do{ls=wrap(raw,size,930);size-=4}while((ls.length>2||ls.some(l=>C.measureText(l).width>940))&&size>60);size+=4;C.font=font(size);
   const lh=size*(S.lang==='HI'?1.32:1.16);let hot=[],on=false;if(mark)for(const w of s.split(/\s+/)){const k=w.split('*').length-1;hot.push(on||k>0);if(k%2)on=!on}
+  else{const ws=raw.split(/\s+/),up=ws.findIndex(w=>/^[A-Z]{3,}\W*$/.test(w)&&!/^(RAM|SSD|HDD|USB|GPU|CPU|HBM|DDR|OFF)\W*$/.test(w)),h=up>=0?up:ws.reduce((m,w,i)=>w.length>=ws[m].length?i:m,0);hot=ws.map((w,i)=>i===h)}
   let n=0,y=345-(ls.length-1)*lh/2;C.textBaseline='middle';C.textAlign='left';
   for(const l of ls){let x=W/2-C.measureText(l).width/2;C.save();C.beginPath();C.rect(0,y-lh*.62,W,lh*1.2);C.clip();for(const w of l.split(' ')){const e=eo((t-.04-n*.06)*2.6);C.globalAlpha=min(1,e*1.6);C.fillStyle=hot[n]?sc.hi:sc.ink;C.fillText(w,x,y+(1-e)*lh);x+=C.measureText(w+' ').width;n++}C.restore();y+=lh}}
-function secret(t){const b=S.secret.charCodeAt(0);for(let i=0;i<8;i++){const on=b>>(7-i)&1,k=eo((t-.5-i*.08)*4);if(k<=0)continue;C.globalAlpha=k;C.fillStyle=on?COBALT:'#15171f2b';C.beginPath();C.arc(W/2+(i-3.5)*34,1626,9*k,0,PI*2);C.fill();C.globalAlpha=1}}
+function secret(t,s){const b=S.secret.charCodeAt(0);for(let i=0;i<8;i++){const on=b>>(7-i)&1,k=eo((t-.5-i*.08)*4);if(k<=0)continue;C.globalAlpha=k;C.fillStyle=on?(s.dark?LIME:COBALT):s.ink+'2b';C.beginPath();C.arc(W/2+(i-3.5)*34,1626,9*k,0,PI*2);C.fill();C.globalAlpha=1}}
 
 /* ---------- 재생 ---------- */
 async function load(show){S=show;
@@ -150,17 +153,22 @@ async function load(show){S=show;
    key=new T3.DirectionalLight('#fff4e2',2.6);key.position.set(-5,9,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=7;key.shadow.bias=-.0004;key.shadow.normalBias=.03;Object.assign(key.shadow.camera,{left:-7,right:7,top:8,bottom:-4,near:1,far:32});
    const rim=new T3.DirectionalLight('#9fb6ff',1.4);rim.position.set(6,5,-6);scene.add(key,rim);
    floorM=new T3.Mesh(new T3.PlaneGeometry(60,60),new T3.ShadowMaterial({color:'#3b2a10',opacity:.26}));floorM.rotation.x=-PI/2;floorM.receiveShadow=true;scene.add(floorM);nano=makeNano();scene.add(nano)}
-  for(const b of S.beats){const s=SC[b.stage]||(SC[b.stage]=BUILD[b.stage]());scene.add(s.g);s.g.visible=false;s.L=b.labels||[];s.init&&s.init(s.L)}
+  nano.badge(S.badge||'nano');
+  for(const s of SC){scene.remove(s.g);s.g.traverse(q=>{q.geometry&&q.geometry.dispose();q.material&&(q.material.map&&q.material.map.dispose(),q.material.dispose())})}
+  SC=S.beats.map(b=>{const L=b.labels||[],s=BUILD[b.stage](b.params||{},L);Object.assign(s,THEMES[b.bg]||{});s.L=L;scene.add(s.g);s.g.visible=false;s.init&&s.init(L);return s})
   return document.fonts.check('800 80px Pre')&&document.fonts.check('700 80px Pop','अ')}
-function draw(T){let k=S.beats.findIndex(b=>T<b.start+b.dur);if(k<0)k=S.beats.length-1;const b=S.beats[k],t=T-b.start,s=SC[b.stage];
-  for(const q of Object.values(SC))q.g.visible=q===s;s.up(t,b.dur);cam.updateMatrixWorld();floorM.visible=!s.dark;scene.environmentIntensity=s.dark?.55:.62;key.intensity=s.dark?1.7:2.4;
+// 주인공이 화면 밖으로 잘리지 않게 안쪽으로 옮긴다
+function keepIn(){const p=nano.position,w=nano.scale.x*1.62;for(let i=0;i<3;i++){const l=proj(V(p.x-w,p.y,p.z)).x,r=proj(V(p.x+w,p.y,p.z)).x,u=(r-l)/(2*w);if(r>W-14)p.x-=(r-W+14)/u;else if(l<14)p.x+=(14-l)/u}}
+function draw(T){let k=S.beats.findIndex(b=>T<b.start+b.dur);if(k<0)k=S.beats.length-1;const b=S.beats[k],t=T-b.start,s=SC[k];
+  for(const q of SC)q.g.visible=q===s;nano.visible=true;TH=s;s.up(t,b.dur);cam.setViewOffset(W,H,0,-(s.down||0),W,H);cam.updateMatrixWorld();cam.updateProjectionMatrix();keepIn();floorM.visible=!s.dark;scene.environmentIntensity=s.dark?.55:.62;key.intensity=s.dark?1.7:2.4;
   const g=C.createLinearGradient(0,0,0,H);g.addColorStop(0,s.bg[0]);g.addColorStop(1,s.bg[1]);C.fillStyle=g;C.fillRect(0,0,W,H);
   R.render(scene,cam);C.drawImage(R.domElement,0,0,W,H);
   if(s.dark){const f=C.createLinearGradient(0,430,0,680);f.addColorStop(0,s.bg[0]);f.addColorStop(1,s.bg[0]+'00');C.fillStyle=f;C.fillRect(0,0,W,680)}
-  s.over&&s.over(t,s.L);
+  s.over&&s.over(t,s.L,b.dur);
+  if(k===S.beats.length-1)secret(t,s);
   caption(b.caption,t,s);C.globalAlpha=.6;words(C,S.tag,W/2,156,S.lang==='HI'?34:32,s.ink);C.globalAlpha=1;
   const n=S.beats.length,w=52;for(let i=0;i<n;i++){const x=W/2+(i-n/2)*(w+10)+5;C.fillStyle=s.ink;C.globalAlpha=.18;C.beginPath();C.roundRect(x,98,w,7,4);C.fill();C.globalAlpha=1;const q=i<k?1:i>k?0:t/b.dur;if(q>0){C.beginPath();C.roundRect(x,98,max(7,w*q),7,4);C.fill()}}
   // 장면 전환: 다음 장면 색이 아래에서 부드럽게 덮고 위로 빠진다
-  const nx=S.beats[k+1],end=b.start+b.dur-T;let y0,y1,col;if(nx&&end<.2){col=SC[nx.stage].hi;y0=H*(1-eio(1-end/.2));y1=H}else if(k&&t<.26){col=s.hi;y0=0;y1=H*(1-eio(t/.26))}
+  const nx=S.beats[k+1],end=b.start+b.dur-T;let y0,y1,col;if(nx&&end<.2){col=SC[k+1].hi;y0=H*(1-eio(1-end/.2));y1=H}else if(k&&t<.26){col=s.hi;y0=0;y1=H*(1-eio(t/.26))}
   if(col&&y1>y0){C.fillStyle=col;C.beginPath();C.roundRect(-40,y0-(y0?0:80),W+80,y1-y0+(y1<H?80:160),80);C.fill()}}
 function frame(T){draw(T);return out.toDataURL('image/jpeg',.94).slice(23)}

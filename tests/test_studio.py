@@ -17,8 +17,8 @@ class T(unittest.TestCase):
         self.assertEqual(set(sound.FX), set(schema.CATALOG) | set(schema.CATALOG3D))
 
     def test_3d_look(self):
-        js = (ROOT / "factory/studio/web3d/look.js").read_text(encoding="utf-8")
-        self.assertEqual(set(re.findall(r"^ (\w+)\(\)\{", js, re.M)), set(schema.CATALOG3D))
+        js = "\n".join((ROOT / f"factory/studio/web3d/{n}.js").read_text(encoding="utf-8") for n in ("look", "stages"))
+        self.assertEqual(set(re.findall(r"^ (\w+)\((?:P(?:,L)?)?\)\{", js, re.M)), set(schema.CATALOG3D))
         s = json.loads((ROOT / "remake/015-node-name.json").read_text(encoding="utf-8"))
         self.assertEqual(schema.clean(copy.deepcopy(s)), [])
         s["langs"]["KO"]["labels"][3].pop()

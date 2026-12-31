@@ -18,6 +18,7 @@ def clean(s):
         return ["JSON 객체가 아님"]
     if s.setdefault("look", "city") not in ("city", "nano3d"):
         return [f"look '{s['look']}' 없음"]
+    s["badge"] = str(s.get("badge") or "nano")[:5]
     stages, most = (CATALOG3D, 5) if s["look"] == "nano3d" else (CATALOG, 2)
     errs, beats = [], s.get("beats")
     if s.get("format") not in FORMATS:
@@ -26,12 +27,14 @@ def clean(s):
         return errs + ["beats 는 4~6개"]
     if not all(isinstance(b, dict) for b in beats):
         return errs + ["beats 형식 오류"]
+    given0 = None
     for i, b in enumerate(beats):
         cat = stages.get(b.get("stage"))
         if not cat:
             errs.append(f"{i+1}번 장면 stage '{b.get('stage')}' 없음"); continue
-        if i and b["stage"] == beats[i - 1].get("stage"):
+        if i and b["stage"] == beats[i - 1].get("stage") and (most == 2 or b.get("params") == given0):
             errs.append(f"{i+1}번 장면이 앞 장면과 같은 stage")
+        given0 = b.get("params")
         given, out = b.get("params") if isinstance(b.get("params"), dict) else {}, {}
         for k, (lo, hi, dv) in cat["params"].items():
             try:
@@ -39,6 +42,8 @@ def clean(s):
             except (TypeError, ValueError):
                 out[k] = dv
         b["params"] = out
+        if b.get("bg") not in (None, "cream", "sand", "sky", "mint", "blush", "dark"):
+            errs.append(f"{i+1}번 장면 bg '{b['bg']}' 없음")
         if b.get("mood") not in MOODS:
             b["mood"] = "happy"
     langs = s.get("langs") if isinstance(s.get("langs"), dict) else {}

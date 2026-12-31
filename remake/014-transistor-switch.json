@@ -1,0 +1,202 @@
+{
+ "by": "Claude",
+ "round": 3,
+ "look": "nano3d",
+ "date": "2026-12-27",
+ "pipeline": "auto-20261227",
+ "episode": 14,
+ "topic": "트랜지스터는 어떻게 스위치가 될까",
+ "format": "detective",
+ "analogy": "손가락 없이 눌리는 스위치 사건. 범인은 전압이고, 전압이 전자를 모아 길을 만든다",
+ "facts": [
+  "게이트에 전압을 걸면 전기장이 전자를 끌어모아 통로(채널)가 생기고 전류가 흐른다. 전압을 빼면 통로가 사라진다(NMOS 기준, PMOS는 반대)",
+  "전자는 게이트를 뚫고 지나가지 않는다. 게이트는 절연막으로 막혀 있고 전자는 그 아래 채널로 흐른다",
+  "디지털 회로에서는 한 단의 출력 전압이 다음 단의 게이트에 들어가 그 스위치를 켜고 끈다",
+  "고급 스마트폰 칩의 트랜지스터는 100억 개가 넘는다(애플 A14 118억)"
+ ],
+ "sources": [
+  {
+   "title": "Computation Structures 6.004: MOSFET (MIT OpenCourseWare)",
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/37d996acffe34616771f15f7834e33b0_xvojobO-1Hw.pdf"
+  },
+  {
+   "title": "MOSFET (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/MOSFET"
+  },
+  {
+   "title": "Transistor count (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Transistor_count"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "switches",
+   "params": {
+    "speed0": 0.4,
+    "speed1": 0.9
+   },
+   "bg": "cream",
+   "mood": "wow"
+  },
+  {
+   "stage": "fet",
+   "params": {
+    "cycles": 1
+   },
+   "bg": "sand",
+   "mood": "smug"
+  },
+  {
+   "stage": "fet",
+   "params": {
+    "gather": 1
+   },
+   "bg": "mint",
+   "mood": "happy"
+  },
+  {
+   "stage": "fet",
+   "params": {
+    "cycles": 3
+   },
+   "bg": "sky",
+   "mood": "happy"
+  },
+  {
+   "stage": "switches",
+   "params": {
+    "chain": 1
+   },
+   "bg": "blush",
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "KO": {
+   "title": "폰 속 스위치 수십억 개, 누가 누를까",
+   "description": "트랜지스터는 손가락 대신 전압으로 켜는 스위치예요. 전압이 전자를 끌어모아 길을 만들고, 전압을 빼면 길이 사라져요. 흐르면 1, 막히면 0이죠.",
+   "tags": [
+    "반도체",
+    "트랜지스터",
+    "스마트폰",
+    "MOSFET",
+    "과학상식"
+   ],
+   "lines": [
+    "폰 속 스위치는 수십억 개! 그런데 누르는 손가락이 없어요.",
+    "범인은 전압이에요. 문에 전압을 걸면 전자가 지나가죠.",
+    "전압이 전자를 끌어모아, 없던 길을 만들어 주거든요.",
+    "전압을 빼면 길이 사라져요. 흐르면 1, 막히면 0!",
+    "이 스위치가 다음 스위치를 켜고 꺼요. 손가락은 필요 없죠!"
+   ],
+   "captions": [
+    "대체 누가 누르지?",
+    "범인은 바로 전압!",
+    "전자가 모여 길이 된다",
+    "흐르면 1, 막히면 0",
+    "스위치가 스위치를 켠다"
+   ],
+   "labels": [
+    [
+     "누르는 손가락이 없다"
+    ],
+    [
+     "트랜지스터"
+    ],
+    [
+     "전자가 다니는 길"
+    ],
+    [
+     "전압 켜고 끄기"
+    ],
+    [
+     "손가락은 필요 없음!"
+    ]
+   ]
+  },
+  "EN": {
+   "title": "Billions of Switches, Zero Fingers",
+   "description": "A transistor is a switch flipped by voltage, not a finger. Voltage on the gate pulls electrons together into a path. Take it away and the path is gone. Flow is 1, no flow is 0.",
+   "tags": [
+    "semiconductor",
+    "transistor",
+    "mosfet",
+    "smartphone",
+    "science"
+   ],
+   "lines": [
+    "Your phone has billions of switches. But no finger ever presses them.",
+    "The culprit? Voltage! Put it on the gate, and current flows underneath.",
+    "That voltage pulls electrons together, and they form a path.",
+    "Take it away, and the path is gone. Flow is one, no flow is zero.",
+    "Then one switch flips the next. No fingers needed!"
+   ],
+   "captions": [
+    "WHO is pressing them?",
+    "The culprit: VOLTAGE",
+    "Electrons build a PATH",
+    "Flow is 1, no flow is 0",
+    "Switches flip SWITCHES"
+   ],
+   "labels": [
+    [
+     "No finger in sight"
+    ],
+    [
+     "Transistor"
+    ],
+    [
+     "Electron path"
+    ],
+    [
+     "Voltage on, off"
+    ],
+    [
+     "No fingers!"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "अरबों स्विच, पर दबाता कौन है?",
+   "description": "ट्रांजिस्टर ऐसा स्विच है जो उँगली से नहीं, वोल्टेज से चलता है। वोल्टेज इलेक्ट्रॉनों को खींचकर रास्ता बनाता है। वोल्टेज हटते ही रास्ता गायब।",
+   "tags": [
+    "semiconductor",
+    "transistor",
+    "mosfet",
+    "smartphone",
+    "science"
+   ],
+   "lines": [
+    "फ़ोन में अरबों स्विच हैं, पर इन्हें दबाने वाली कोई उँगली नहीं!",
+    "असली मुजरिम है वोल्टेज। गेट पर वोल्टेज लगते ही करंट बहता है।",
+    "वोल्टेज इलेक्ट्रॉनों को खींचकर एक रास्ता बना देता है।",
+    "वोल्टेज हटा, तो रास्ता गायब। करंट बहा तो एक, रुका तो ज़ीरो।",
+    "फिर एक स्विच अगले स्विच को चलाता है। उँगली की ज़रूरत ही नहीं!"
+   ],
+   "captions": [
+    "इन्हें दबाता कौन है?",
+    "मुजरिम है वोल्टेज!",
+    "इलेक्ट्रॉनों का रास्ता",
+    "बहा तो 1, रुका तो 0",
+    "स्विच चलाए स्विच को"
+   ],
+   "labels": [
+    [
+     "कोई उँगली नहीं"
+    ],
+    [
+     "ट्रांजिस्टर"
+    ],
+    [
+     "इलेक्ट्रॉन पथ"
+    ],
+    [
+     "वोल्टेज ऑन, ऑफ़"
+    ],
+    [
+     "उँगली नहीं चाहिए!"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "by": "Claude",
+ "round": 3,
+ "look": "nano3d",
+ "date": "2026-12-25",
+ "pipeline": "auto-20261225",
+ "episode": 12,
+ "topic": "DDR4와 DDR5, 바꾸면 체감될까",
+ "format": "race",
+ "analogy": "차로가 넓어진 고속도로. 한꺼번에 많이 나르지만 첫 차가 도착하는 시간은 비슷하다",
+ "facts": [
+  "DDR5는 4,800MT/s에서 시작하고 DDR4 표준은 3,200MT/s까지라 대역폭이 50% 이상 크다(대본에는 숫자 없음)",
+  "첫 데이터가 나오기까지의 지연 시간은 DDR4와 비슷하다(약 14ns)",
+  "효과는 작업마다 다르다: 데이터를 많이 나르는 작업은 빨라질 수 있지만 문서·인터넷은 차이가 작다",
+  "DDR5는 홈 위치가 달라 DDR4 메인보드에 꽂을 수 없다"
+ ],
+ "sources": [
+  {
+   "title": "DDR5 memory overview (Kingston)",
+   "url": "https://kingston.com/en/memory/ddr5-overview"
+  },
+  {
+   "title": "DDR5 vs DDR4: Is It Time To Upgrade Your RAM? (Tom's Hardware)",
+   "url": "https://www.tomshardware.com/uk/features/ddr5-vs-ddr4-is-it-time-to-upgrade-your-ram"
+  },
+  {
+   "title": "DDR5 SDRAM (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM"
+  }
+ ],
+ "beats": [
+  {
+   "stage": "slot",
+   "params": {
+    "fit": 1
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "road",
+   "params": {
+    "lanes": 6,
+    "speed0": 0.7,
+    "speed1": 1
+   },
+   "mood": "happy"
+  },
+  {
+   "stage": "fetch",
+   "params": {
+    "distance": 0.9,
+    "trips": 1
+   },
+   "bg": "cream",
+   "mood": "sleep"
+  },
+  {
+   "stage": "race",
+   "params": {
+    "a": 0.95,
+    "b": 0.2
+   },
+   "mood": "wow"
+  },
+  {
+   "stage": "slot",
+   "params": {
+    "fit": 0
+   },
+   "bg": "sand",
+   "mood": "smug"
+  }
+ ],
+ "langs": {
+  "EN": {
+   "title": "DDR5 RAM: Will You Even Notice?",
+   "description": "DDR5 moves more data at once, but the first piece arrives about as fast as on DDR4. Heavy jobs can gain, everyday use may not. And it won't fit a DDR4 board.",
+   "tags": [
+    "ddr5",
+    "ddr4",
+    "ram",
+    "pc upgrade",
+    "semiconductor"
+   ],
+   "lines": [
+    "Swap in DDR5 memory, and your PC gets way faster. Right?",
+    "DDR5 is a wider highway. It moves far more data at once.",
+    "But the first car still takes about as long to arrive as on DDR4.",
+    "So heavy jobs can speed up, while email and browsing may feel the same.",
+    "And DDR5 won't fit a DDR4 board. So check your board before you buy."
+   ],
+   "captions": [
+    "New RAM, instant SPEED?",
+    "A much WIDER highway",
+    "First car? About the SAME",
+    "It depends on the JOB",
+    "Check your BOARD"
+   ],
+   "labels": [
+    [
+     "New DDR5"
+    ],
+    [
+     "DDR5 highway"
+    ],
+    [
+     "CPU",
+     "RAM"
+    ],
+    [
+     "Heavy jobs",
+     "Email, web"
+    ],
+    [
+     "DDR4 board? No fit"
+    ]
+   ]
+  },
+  "KO": {
+   "title": "DDR5로 바꾸면 정말 빨라질까",
+   "description": "DDR5는 한꺼번에 더 많이 나르지만, 첫 데이터가 오는 시간은 DDR4와 비슷해요. 무거운 작업엔 도움이 되고 일상에선 티가 덜 나요. DDR4 보드엔 꽂히지 않아요.",
+   "tags": [
+    "DDR5",
+    "DDR4",
+    "램",
+    "컴퓨터업그레이드",
+    "반도체"
+   ],
+   "lines": [
+    "램을 DDR5로 바꾸면, 컴퓨터가 확 빨라질까요?",
+    "DDR5는 차로가 훨씬 넓은 도로예요. 한꺼번에 더 많이 나르죠.",
+    "그런데 첫 차가 도착하는 시간은 DDR4와 비슷해요.",
+    "그래서 무거운 작업은 빨라져도, 문서나 인터넷은 티가 잘 안 나요.",
+    "게다가 DDR4 보드엔 꽂히지도 않아요. 사기 전에 보드부터 보세요!"
+   ],
+   "captions": [
+    "새 램이면 확 빨라질까?",
+    "도로가 훨씬 넓어졌다",
+    "첫 차 도착은 비슷",
+    "효과는 하는 일 나름",
+    "보드부터 확인!"
+   ],
+   "labels": [
+    [
+     "새 DDR5 램"
+    ],
+    [
+     "DDR5 도로"
+    ],
+    [
+     "CPU",
+     "램"
+    ],
+    [
+     "무거운 작업",
+     "문서·인터넷"
+    ],
+    [
+     "DDR4 보드엔 안 맞음"
+    ]
+   ]
+  },
+  "HI": {
+   "title": "DDR5 RAM से सच में फ़र्क दिखेगा?",
+   "description": "DDR5 एक साथ ज़्यादा डेटा ले जाता है, पर पहला डेटा लगभग DDR4 जितने समय में ही आता है। भारी काम में फ़ायदा, रोज़ के काम में शायद कम। ये DDR4 बोर्ड में नहीं लगता।",
+   "tags": [
+    "ddr5",
+    "ddr4",
+    "ram",
+    "pc upgrade",
+    "semiconductor"
+   ],
+   "lines": [
+    "DDR5 RAM लगाते ही PC बहुत तेज़ हो जाएगा, है ना?",
+    "DDR5 ज़्यादा चौड़ा हाईवे है। एक साथ ज़्यादा डेटा ले जाता है।",
+    "पर पहली गाड़ी लगभग उतने ही समय में पहुँचती है, जितना DDR4 में।",
+    "भारी काम तेज़ हो सकते हैं, पर ईमेल में शायद फ़र्क न दिखे।",
+    "और DDR5, DDR4 वाले बोर्ड में नहीं लगता। पहले बोर्ड देखिए।"
+   ],
+   "captions": [
+    "नई RAM, तुरंत तेज़?",
+    "हाईवे हुआ और चौड़ा",
+    "पहली गाड़ी? लगभग वही",
+    "फ़र्क काम पर निर्भर",
+    "पहले बोर्ड देखें"
+   ],
+   "labels": [
+    [
+     "नई DDR5"
+    ],
+    [
+     "DDR5 हाईवे"
+    ],
+    [
+     "CPU",
+     "RAM"
+    ],
+    [
+     "भारी काम",
+     "ईमेल, वेब"
+    ],
+    [
+     "DDR4 बोर्ड? नहीं"
+    ]
+   ]
+  }
+ }
+}

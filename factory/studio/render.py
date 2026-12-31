@@ -34,7 +34,7 @@ def show_of(s, L, durs, ep, secret, series):
         beats.append({**b, "start": round(t, 4), "dur": round(d, 4), "caption": x["captions"][i], "labels": x["labels"][i]})
         t += d
     f = FORMATS[s["format"]]
-    return {"lang": L, "episode": ep, "tag": f"{series} · {ep}", "pal": f["pal"], "hat": f["hat"], "beats": beats, "total": round(t, 4), "secret": secret}
+    return {"lang": L, "episode": ep, "tag": f"{series} · {ep}", "pal": f["pal"], "hat": f["hat"], "badge": s.get("badge", "nano"), "beats": beats, "total": round(t, 4), "secret": secret}
 
 
 def still(page, show, t, path):
