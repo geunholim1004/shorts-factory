@@ -89,6 +89,13 @@
       "pipeline": "auto-20261230",
       "episode": 16,
       "format": "kitchen"
+    },
+    {
+      "date": "2026-12-31",
+      "topic": "모래가 어떻게 칩이 될까",
+      "pipeline": "auto-20261231",
+      "episode": 17,
+      "format": "race"
     }
   ]
 }
